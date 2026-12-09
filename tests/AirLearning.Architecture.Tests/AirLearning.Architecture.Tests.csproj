@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="FsCheck.Xunit" />
+    <PackageReference Include="NetArchTest.Rules" />
+    <ProjectReference Include="../../src/Pxr.Core/Pxr.Core.csproj" />
+    <ProjectReference Include="../../src/Pxr.Codec/Pxr.Codec.csproj" />
+    <ProjectReference Include="../../src/AirLearning.Core/AirLearning.Core.csproj" />
+    <ProjectReference Include="../../src/AirLearning.Capture/AirLearning.Capture.csproj" />
+    <ProjectReference Include="../../src/AirLearning.Vision/AirLearning.Vision.csproj" />
+    <ProjectReference Include="../../src/AirLearning.Writing/AirLearning.Writing.csproj" />
+    <ProjectReference Include="../../src/AirLearning.Recognition/AirLearning.Recognition.csproj" />
+    <ProjectReference Include="../../src/AirLearning.Languages.English/AirLearning.Languages.English.csproj" />
+    <ProjectReference Include="../../src/AirLearning.Languages.Hindi/AirLearning.Languages.Hindi.csproj" />
+    <ProjectReference Include="../../src/AirLearning.Education/AirLearning.Education.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

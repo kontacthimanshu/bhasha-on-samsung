@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(CoreTargetFrameworks)</TargetFrameworks>
+    <RootNamespace>AirLearning.Languages.Hindi</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AirLearning.Recognition/AirLearning.Recognition.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Templates/deva-templates.json" LogicalName="deva-templates.json" />
+  </ItemGroup>
+</Project>

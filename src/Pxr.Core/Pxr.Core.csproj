@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(CoreTargetFrameworks)</TargetFrameworks>
+    <RootNamespace>Pxr.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,1854 @@
+{
+  "packageId": "bhasha.content.en",
+  "version": "0.1.0",
+  "languageId": "en",
+  "locales": [
+    "en-IN",
+    "en-US"
+  ],
+  "scripts": [
+    "Latn"
+  ],
+  "review": {
+    "status": "draft",
+    "notes": "Generated draft (scripts/gen_en_content.py). Associations and sounds need review by an English early-years educator and a native speaker before approval. 'X for Box' uses the final /ks/ sound on purpose: few child-friendly words start with that sound."
+  },
+  "symbols": [
+    {
+      "symbolId": "latn.A",
+      "unicode": "A",
+      "name": {
+        "speechId": "en.A.name",
+        "text": "capital A",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.A.sound",
+        "text": "a, as in apple",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.A.apple",
+          "locale": "en",
+          "word": "Apple",
+          "phrase": {
+            "speechId": "en.A.apple.phrase",
+            "text": "A for Apple",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.apple",
+          "animationId": "anim.apple",
+          "difficulty": 1
+        },
+        {
+          "associationId": "en.A.ant",
+          "locale": "en",
+          "word": "Ant",
+          "phrase": {
+            "speechId": "en.A.ant.phrase",
+            "text": "A for Ant",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.ant",
+          "animationId": "anim.ant",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.A"
+    },
+    {
+      "symbolId": "latn.a",
+      "unicode": "a",
+      "name": {
+        "speechId": "en.a.name",
+        "text": "small A",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.a.sound",
+        "text": "a, as in apple",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.a.apple",
+          "locale": "en",
+          "word": "Apple",
+          "phrase": {
+            "speechId": "en.a.apple.phrase",
+            "text": "a for apple",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.apple",
+          "animationId": "anim.apple",
+          "difficulty": 1
+        },
+        {
+          "associationId": "en.a.ant",
+          "locale": "en",
+          "word": "Ant",
+          "phrase": {
+            "speechId": "en.a.ant.phrase",
+            "text": "a for ant",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.ant",
+          "animationId": "anim.ant",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.a"
+    },
+    {
+      "symbolId": "latn.B",
+      "unicode": "B",
+      "name": {
+        "speechId": "en.B.name",
+        "text": "capital B",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.B.sound",
+        "text": "b, as in ball",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.B.ball",
+          "locale": "en",
+          "word": "Ball",
+          "phrase": {
+            "speechId": "en.B.ball.phrase",
+            "text": "B for Ball",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.ball",
+          "animationId": "anim.ball",
+          "difficulty": 1
+        },
+        {
+          "associationId": "en.B.bus",
+          "locale": "en",
+          "word": "Bus",
+          "phrase": {
+            "speechId": "en.B.bus.phrase",
+            "text": "B for Bus",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.bus",
+          "animationId": "anim.bus",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.B"
+    },
+    {
+      "symbolId": "latn.b",
+      "unicode": "b",
+      "name": {
+        "speechId": "en.b.name",
+        "text": "small B",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.b.sound",
+        "text": "b, as in ball",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.b.ball",
+          "locale": "en",
+          "word": "Ball",
+          "phrase": {
+            "speechId": "en.b.ball.phrase",
+            "text": "b for ball",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.ball",
+          "animationId": "anim.ball",
+          "difficulty": 1
+        },
+        {
+          "associationId": "en.b.bus",
+          "locale": "en",
+          "word": "Bus",
+          "phrase": {
+            "speechId": "en.b.bus.phrase",
+            "text": "b for bus",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.bus",
+          "animationId": "anim.bus",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.b"
+    },
+    {
+      "symbolId": "latn.C",
+      "unicode": "C",
+      "name": {
+        "speechId": "en.C.name",
+        "text": "capital C",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.C.sound",
+        "text": "c, as in cat",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.C.cat",
+          "locale": "en",
+          "word": "Cat",
+          "phrase": {
+            "speechId": "en.C.cat.phrase",
+            "text": "C for Cat",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.cat",
+          "animationId": "anim.cat",
+          "difficulty": 1
+        },
+        {
+          "associationId": "en.C.car",
+          "locale": "en",
+          "word": "Car",
+          "phrase": {
+            "speechId": "en.C.car.phrase",
+            "text": "C for Car",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.car",
+          "animationId": "anim.car",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.C"
+    },
+    {
+      "symbolId": "latn.c",
+      "unicode": "c",
+      "name": {
+        "speechId": "en.c.name",
+        "text": "small C",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.c.sound",
+        "text": "c, as in cat",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.c.cat",
+          "locale": "en",
+          "word": "Cat",
+          "phrase": {
+            "speechId": "en.c.cat.phrase",
+            "text": "c for cat",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.cat",
+          "animationId": "anim.cat",
+          "difficulty": 1
+        },
+        {
+          "associationId": "en.c.car",
+          "locale": "en",
+          "word": "Car",
+          "phrase": {
+            "speechId": "en.c.car.phrase",
+            "text": "c for car",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.car",
+          "animationId": "anim.car",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.c"
+    },
+    {
+      "symbolId": "latn.D",
+      "unicode": "D",
+      "name": {
+        "speechId": "en.D.name",
+        "text": "capital D",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.D.sound",
+        "text": "d, as in dog",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.D.dog",
+          "locale": "en",
+          "word": "Dog",
+          "phrase": {
+            "speechId": "en.D.dog.phrase",
+            "text": "D for Dog",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.dog",
+          "animationId": "anim.dog",
+          "difficulty": 1
+        },
+        {
+          "associationId": "en.D.duck",
+          "locale": "en",
+          "word": "Duck",
+          "phrase": {
+            "speechId": "en.D.duck.phrase",
+            "text": "D for Duck",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.duck",
+          "animationId": "anim.duck",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.D"
+    },
+    {
+      "symbolId": "latn.d",
+      "unicode": "d",
+      "name": {
+        "speechId": "en.d.name",
+        "text": "small D",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.d.sound",
+        "text": "d, as in dog",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.d.dog",
+          "locale": "en",
+          "word": "Dog",
+          "phrase": {
+            "speechId": "en.d.dog.phrase",
+            "text": "d for dog",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.dog",
+          "animationId": "anim.dog",
+          "difficulty": 1
+        },
+        {
+          "associationId": "en.d.duck",
+          "locale": "en",
+          "word": "Duck",
+          "phrase": {
+            "speechId": "en.d.duck.phrase",
+            "text": "d for duck",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.duck",
+          "animationId": "anim.duck",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.d"
+    },
+    {
+      "symbolId": "latn.E",
+      "unicode": "E",
+      "name": {
+        "speechId": "en.E.name",
+        "text": "capital E",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.E.sound",
+        "text": "e, as in elephant",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.E.elephant",
+          "locale": "en",
+          "word": "Elephant",
+          "phrase": {
+            "speechId": "en.E.elephant.phrase",
+            "text": "E for Elephant",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.elephant",
+          "animationId": "anim.elephant",
+          "difficulty": 1
+        },
+        {
+          "associationId": "en.E.egg",
+          "locale": "en",
+          "word": "Egg",
+          "phrase": {
+            "speechId": "en.E.egg.phrase",
+            "text": "E for Egg",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.egg",
+          "animationId": "anim.egg",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.E"
+    },
+    {
+      "symbolId": "latn.e",
+      "unicode": "e",
+      "name": {
+        "speechId": "en.e.name",
+        "text": "small E",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.e.sound",
+        "text": "e, as in elephant",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.e.elephant",
+          "locale": "en",
+          "word": "Elephant",
+          "phrase": {
+            "speechId": "en.e.elephant.phrase",
+            "text": "e for elephant",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.elephant",
+          "animationId": "anim.elephant",
+          "difficulty": 1
+        },
+        {
+          "associationId": "en.e.egg",
+          "locale": "en",
+          "word": "Egg",
+          "phrase": {
+            "speechId": "en.e.egg.phrase",
+            "text": "e for egg",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.egg",
+          "animationId": "anim.egg",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.e"
+    },
+    {
+      "symbolId": "latn.F",
+      "unicode": "F",
+      "name": {
+        "speechId": "en.F.name",
+        "text": "capital F",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.F.sound",
+        "text": "f, as in fish",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.F.fish",
+          "locale": "en",
+          "word": "Fish",
+          "phrase": {
+            "speechId": "en.F.fish.phrase",
+            "text": "F for Fish",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.fish",
+          "animationId": "anim.fish",
+          "difficulty": 1
+        },
+        {
+          "associationId": "en.F.frog",
+          "locale": "en",
+          "word": "Frog",
+          "phrase": {
+            "speechId": "en.F.frog.phrase",
+            "text": "F for Frog",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.frog",
+          "animationId": "anim.frog",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.F"
+    },
+    {
+      "symbolId": "latn.f",
+      "unicode": "f",
+      "name": {
+        "speechId": "en.f.name",
+        "text": "small F",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.f.sound",
+        "text": "f, as in fish",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.f.fish",
+          "locale": "en",
+          "word": "Fish",
+          "phrase": {
+            "speechId": "en.f.fish.phrase",
+            "text": "f for fish",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.fish",
+          "animationId": "anim.fish",
+          "difficulty": 1
+        },
+        {
+          "associationId": "en.f.frog",
+          "locale": "en",
+          "word": "Frog",
+          "phrase": {
+            "speechId": "en.f.frog.phrase",
+            "text": "f for frog",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.frog",
+          "animationId": "anim.frog",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.f"
+    },
+    {
+      "symbolId": "latn.G",
+      "unicode": "G",
+      "name": {
+        "speechId": "en.G.name",
+        "text": "capital G",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.G.sound",
+        "text": "g, as in goat",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.G.goat",
+          "locale": "en",
+          "word": "Goat",
+          "phrase": {
+            "speechId": "en.G.goat.phrase",
+            "text": "G for Goat",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.goat",
+          "animationId": "anim.goat",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.G"
+    },
+    {
+      "symbolId": "latn.g",
+      "unicode": "g",
+      "name": {
+        "speechId": "en.g.name",
+        "text": "small G",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.g.sound",
+        "text": "g, as in goat",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.g.goat",
+          "locale": "en",
+          "word": "Goat",
+          "phrase": {
+            "speechId": "en.g.goat.phrase",
+            "text": "g for goat",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.goat",
+          "animationId": "anim.goat",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.g"
+    },
+    {
+      "symbolId": "latn.H",
+      "unicode": "H",
+      "name": {
+        "speechId": "en.H.name",
+        "text": "capital H",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.H.sound",
+        "text": "h, as in hat",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.H.hat",
+          "locale": "en",
+          "word": "Hat",
+          "phrase": {
+            "speechId": "en.H.hat.phrase",
+            "text": "H for Hat",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.hat",
+          "animationId": "anim.hat",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.H"
+    },
+    {
+      "symbolId": "latn.h",
+      "unicode": "h",
+      "name": {
+        "speechId": "en.h.name",
+        "text": "small H",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.h.sound",
+        "text": "h, as in hat",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.h.hat",
+          "locale": "en",
+          "word": "Hat",
+          "phrase": {
+            "speechId": "en.h.hat.phrase",
+            "text": "h for hat",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.hat",
+          "animationId": "anim.hat",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.h"
+    },
+    {
+      "symbolId": "latn.I",
+      "unicode": "I",
+      "name": {
+        "speechId": "en.I.name",
+        "text": "capital I",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.I.sound",
+        "text": "i, as in igloo",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.I.igloo",
+          "locale": "en",
+          "word": "Igloo",
+          "phrase": {
+            "speechId": "en.I.igloo.phrase",
+            "text": "I for Igloo",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.igloo",
+          "animationId": "anim.igloo",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.I"
+    },
+    {
+      "symbolId": "latn.i",
+      "unicode": "i",
+      "name": {
+        "speechId": "en.i.name",
+        "text": "small I",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.i.sound",
+        "text": "i, as in igloo",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.i.igloo",
+          "locale": "en",
+          "word": "Igloo",
+          "phrase": {
+            "speechId": "en.i.igloo.phrase",
+            "text": "i for igloo",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.igloo",
+          "animationId": "anim.igloo",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.i"
+    },
+    {
+      "symbolId": "latn.J",
+      "unicode": "J",
+      "name": {
+        "speechId": "en.J.name",
+        "text": "capital J",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.J.sound",
+        "text": "j, as in jug",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.J.jug",
+          "locale": "en",
+          "word": "Jug",
+          "phrase": {
+            "speechId": "en.J.jug.phrase",
+            "text": "J for Jug",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.jug",
+          "animationId": "anim.jug",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.J"
+    },
+    {
+      "symbolId": "latn.j",
+      "unicode": "j",
+      "name": {
+        "speechId": "en.j.name",
+        "text": "small J",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.j.sound",
+        "text": "j, as in jug",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.j.jug",
+          "locale": "en",
+          "word": "Jug",
+          "phrase": {
+            "speechId": "en.j.jug.phrase",
+            "text": "j for jug",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.jug",
+          "animationId": "anim.jug",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.j"
+    },
+    {
+      "symbolId": "latn.K",
+      "unicode": "K",
+      "name": {
+        "speechId": "en.K.name",
+        "text": "capital K",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.K.sound",
+        "text": "k, as in kite",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.K.kite",
+          "locale": "en",
+          "word": "Kite",
+          "phrase": {
+            "speechId": "en.K.kite.phrase",
+            "text": "K for Kite",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.kite",
+          "animationId": "anim.kite",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.K"
+    },
+    {
+      "symbolId": "latn.k",
+      "unicode": "k",
+      "name": {
+        "speechId": "en.k.name",
+        "text": "small K",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.k.sound",
+        "text": "k, as in kite",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.k.kite",
+          "locale": "en",
+          "word": "Kite",
+          "phrase": {
+            "speechId": "en.k.kite.phrase",
+            "text": "k for kite",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.kite",
+          "animationId": "anim.kite",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.k"
+    },
+    {
+      "symbolId": "latn.L",
+      "unicode": "L",
+      "name": {
+        "speechId": "en.L.name",
+        "text": "capital L",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.L.sound",
+        "text": "l, as in lion",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.L.lion",
+          "locale": "en",
+          "word": "Lion",
+          "phrase": {
+            "speechId": "en.L.lion.phrase",
+            "text": "L for Lion",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.lion",
+          "animationId": "anim.lion",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.L"
+    },
+    {
+      "symbolId": "latn.l",
+      "unicode": "l",
+      "name": {
+        "speechId": "en.l.name",
+        "text": "small L",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.l.sound",
+        "text": "l, as in lion",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.l.lion",
+          "locale": "en",
+          "word": "Lion",
+          "phrase": {
+            "speechId": "en.l.lion.phrase",
+            "text": "l for lion",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.lion",
+          "animationId": "anim.lion",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.l"
+    },
+    {
+      "symbolId": "latn.M",
+      "unicode": "M",
+      "name": {
+        "speechId": "en.M.name",
+        "text": "capital M",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.M.sound",
+        "text": "m, as in mango",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.M.mango",
+          "locale": "en",
+          "word": "Mango",
+          "phrase": {
+            "speechId": "en.M.mango.phrase",
+            "text": "M for Mango",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.mango",
+          "animationId": "anim.mango",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.M"
+    },
+    {
+      "symbolId": "latn.m",
+      "unicode": "m",
+      "name": {
+        "speechId": "en.m.name",
+        "text": "small M",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.m.sound",
+        "text": "m, as in mango",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.m.mango",
+          "locale": "en",
+          "word": "Mango",
+          "phrase": {
+            "speechId": "en.m.mango.phrase",
+            "text": "m for mango",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.mango",
+          "animationId": "anim.mango",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.m"
+    },
+    {
+      "symbolId": "latn.N",
+      "unicode": "N",
+      "name": {
+        "speechId": "en.N.name",
+        "text": "capital N",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.N.sound",
+        "text": "n, as in nest",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.N.nest",
+          "locale": "en",
+          "word": "Nest",
+          "phrase": {
+            "speechId": "en.N.nest.phrase",
+            "text": "N for Nest",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.nest",
+          "animationId": "anim.nest",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.N"
+    },
+    {
+      "symbolId": "latn.n",
+      "unicode": "n",
+      "name": {
+        "speechId": "en.n.name",
+        "text": "small N",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.n.sound",
+        "text": "n, as in nest",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.n.nest",
+          "locale": "en",
+          "word": "Nest",
+          "phrase": {
+            "speechId": "en.n.nest.phrase",
+            "text": "n for nest",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.nest",
+          "animationId": "anim.nest",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.n"
+    },
+    {
+      "symbolId": "latn.O",
+      "unicode": "O",
+      "name": {
+        "speechId": "en.O.name",
+        "text": "capital O",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.O.sound",
+        "text": "o, as in octopus",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.O.octopus",
+          "locale": "en",
+          "word": "Octopus",
+          "phrase": {
+            "speechId": "en.O.octopus.phrase",
+            "text": "O for Octopus",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.octopus",
+          "animationId": "anim.octopus",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.O"
+    },
+    {
+      "symbolId": "latn.o",
+      "unicode": "o",
+      "name": {
+        "speechId": "en.o.name",
+        "text": "small O",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.o.sound",
+        "text": "o, as in octopus",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.o.octopus",
+          "locale": "en",
+          "word": "Octopus",
+          "phrase": {
+            "speechId": "en.o.octopus.phrase",
+            "text": "o for octopus",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.octopus",
+          "animationId": "anim.octopus",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.o"
+    },
+    {
+      "symbolId": "latn.P",
+      "unicode": "P",
+      "name": {
+        "speechId": "en.P.name",
+        "text": "capital P",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.P.sound",
+        "text": "p, as in parrot",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.P.parrot",
+          "locale": "en",
+          "word": "Parrot",
+          "phrase": {
+            "speechId": "en.P.parrot.phrase",
+            "text": "P for Parrot",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.parrot",
+          "animationId": "anim.parrot",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.P"
+    },
+    {
+      "symbolId": "latn.p",
+      "unicode": "p",
+      "name": {
+        "speechId": "en.p.name",
+        "text": "small P",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.p.sound",
+        "text": "p, as in parrot",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.p.parrot",
+          "locale": "en",
+          "word": "Parrot",
+          "phrase": {
+            "speechId": "en.p.parrot.phrase",
+            "text": "p for parrot",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.parrot",
+          "animationId": "anim.parrot",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.p"
+    },
+    {
+      "symbolId": "latn.Q",
+      "unicode": "Q",
+      "name": {
+        "speechId": "en.Q.name",
+        "text": "capital Q",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.Q.sound",
+        "text": "q, as in queen",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.Q.queen",
+          "locale": "en",
+          "word": "Queen",
+          "phrase": {
+            "speechId": "en.Q.queen.phrase",
+            "text": "Q for Queen",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.queen",
+          "animationId": "anim.queen",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.Q"
+    },
+    {
+      "symbolId": "latn.q",
+      "unicode": "q",
+      "name": {
+        "speechId": "en.q.name",
+        "text": "small Q",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.q.sound",
+        "text": "q, as in queen",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.q.queen",
+          "locale": "en",
+          "word": "Queen",
+          "phrase": {
+            "speechId": "en.q.queen.phrase",
+            "text": "q for queen",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.queen",
+          "animationId": "anim.queen",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.q"
+    },
+    {
+      "symbolId": "latn.R",
+      "unicode": "R",
+      "name": {
+        "speechId": "en.R.name",
+        "text": "capital R",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.R.sound",
+        "text": "r, as in rabbit",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.R.rabbit",
+          "locale": "en",
+          "word": "Rabbit",
+          "phrase": {
+            "speechId": "en.R.rabbit.phrase",
+            "text": "R for Rabbit",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.rabbit",
+          "animationId": "anim.rabbit",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.R"
+    },
+    {
+      "symbolId": "latn.r",
+      "unicode": "r",
+      "name": {
+        "speechId": "en.r.name",
+        "text": "small R",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.r.sound",
+        "text": "r, as in rabbit",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.r.rabbit",
+          "locale": "en",
+          "word": "Rabbit",
+          "phrase": {
+            "speechId": "en.r.rabbit.phrase",
+            "text": "r for rabbit",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.rabbit",
+          "animationId": "anim.rabbit",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.r"
+    },
+    {
+      "symbolId": "latn.S",
+      "unicode": "S",
+      "name": {
+        "speechId": "en.S.name",
+        "text": "capital S",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.S.sound",
+        "text": "s, as in sun",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.S.sun",
+          "locale": "en",
+          "word": "Sun",
+          "phrase": {
+            "speechId": "en.S.sun.phrase",
+            "text": "S for Sun",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.sun",
+          "animationId": "anim.sun",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.S"
+    },
+    {
+      "symbolId": "latn.s",
+      "unicode": "s",
+      "name": {
+        "speechId": "en.s.name",
+        "text": "small S",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.s.sound",
+        "text": "s, as in sun",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.s.sun",
+          "locale": "en",
+          "word": "Sun",
+          "phrase": {
+            "speechId": "en.s.sun.phrase",
+            "text": "s for sun",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.sun",
+          "animationId": "anim.sun",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.s"
+    },
+    {
+      "symbolId": "latn.T",
+      "unicode": "T",
+      "name": {
+        "speechId": "en.T.name",
+        "text": "capital T",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.T.sound",
+        "text": "t, as in tiger",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.T.tiger",
+          "locale": "en",
+          "word": "Tiger",
+          "phrase": {
+            "speechId": "en.T.tiger.phrase",
+            "text": "T for Tiger",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.tiger",
+          "animationId": "anim.tiger",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.T"
+    },
+    {
+      "symbolId": "latn.t",
+      "unicode": "t",
+      "name": {
+        "speechId": "en.t.name",
+        "text": "small T",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.t.sound",
+        "text": "t, as in tiger",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.t.tiger",
+          "locale": "en",
+          "word": "Tiger",
+          "phrase": {
+            "speechId": "en.t.tiger.phrase",
+            "text": "t for tiger",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.tiger",
+          "animationId": "anim.tiger",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.t"
+    },
+    {
+      "symbolId": "latn.U",
+      "unicode": "U",
+      "name": {
+        "speechId": "en.U.name",
+        "text": "capital U",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.U.sound",
+        "text": "u, as in umbrella",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.U.umbrella",
+          "locale": "en",
+          "word": "Umbrella",
+          "phrase": {
+            "speechId": "en.U.umbrella.phrase",
+            "text": "U for Umbrella",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.umbrella",
+          "animationId": "anim.umbrella",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.U"
+    },
+    {
+      "symbolId": "latn.u",
+      "unicode": "u",
+      "name": {
+        "speechId": "en.u.name",
+        "text": "small U",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.u.sound",
+        "text": "u, as in umbrella",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.u.umbrella",
+          "locale": "en",
+          "word": "Umbrella",
+          "phrase": {
+            "speechId": "en.u.umbrella.phrase",
+            "text": "u for umbrella",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.umbrella",
+          "animationId": "anim.umbrella",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.u"
+    },
+    {
+      "symbolId": "latn.V",
+      "unicode": "V",
+      "name": {
+        "speechId": "en.V.name",
+        "text": "capital V",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.V.sound",
+        "text": "v, as in van",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.V.van",
+          "locale": "en",
+          "word": "Van",
+          "phrase": {
+            "speechId": "en.V.van.phrase",
+            "text": "V for Van",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.van",
+          "animationId": "anim.van",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.V"
+    },
+    {
+      "symbolId": "latn.v",
+      "unicode": "v",
+      "name": {
+        "speechId": "en.v.name",
+        "text": "small V",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.v.sound",
+        "text": "v, as in van",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.v.van",
+          "locale": "en",
+          "word": "Van",
+          "phrase": {
+            "speechId": "en.v.van.phrase",
+            "text": "v for van",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.van",
+          "animationId": "anim.van",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.v"
+    },
+    {
+      "symbolId": "latn.W",
+      "unicode": "W",
+      "name": {
+        "speechId": "en.W.name",
+        "text": "capital W",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.W.sound",
+        "text": "w, as in watch",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.W.watch",
+          "locale": "en",
+          "word": "Watch",
+          "phrase": {
+            "speechId": "en.W.watch.phrase",
+            "text": "W for Watch",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.watch",
+          "animationId": "anim.watch",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.W"
+    },
+    {
+      "symbolId": "latn.w",
+      "unicode": "w",
+      "name": {
+        "speechId": "en.w.name",
+        "text": "small W",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.w.sound",
+        "text": "w, as in watch",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.w.watch",
+          "locale": "en",
+          "word": "Watch",
+          "phrase": {
+            "speechId": "en.w.watch.phrase",
+            "text": "w for watch",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.watch",
+          "animationId": "anim.watch",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.w"
+    },
+    {
+      "symbolId": "latn.X",
+      "unicode": "X",
+      "name": {
+        "speechId": "en.X.name",
+        "text": "capital X",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.X.sound",
+        "text": "x, as at the end of box",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.X.box",
+          "locale": "en",
+          "word": "Box",
+          "phrase": {
+            "speechId": "en.X.box.phrase",
+            "text": "X for Box",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.box",
+          "animationId": "anim.box",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.X"
+    },
+    {
+      "symbolId": "latn.x",
+      "unicode": "x",
+      "name": {
+        "speechId": "en.x.name",
+        "text": "small X",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.x.sound",
+        "text": "x, as at the end of box",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.x.box",
+          "locale": "en",
+          "word": "Box",
+          "phrase": {
+            "speechId": "en.x.box.phrase",
+            "text": "x for box",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.box",
+          "animationId": "anim.box",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.x"
+    },
+    {
+      "symbolId": "latn.Y",
+      "unicode": "Y",
+      "name": {
+        "speechId": "en.Y.name",
+        "text": "capital Y",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.Y.sound",
+        "text": "y, as in yak",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.Y.yak",
+          "locale": "en",
+          "word": "Yak",
+          "phrase": {
+            "speechId": "en.Y.yak.phrase",
+            "text": "Y for Yak",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.yak",
+          "animationId": "anim.yak",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.Y"
+    },
+    {
+      "symbolId": "latn.y",
+      "unicode": "y",
+      "name": {
+        "speechId": "en.y.name",
+        "text": "small Y",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.y.sound",
+        "text": "y, as in yak",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.y.yak",
+          "locale": "en",
+          "word": "Yak",
+          "phrase": {
+            "speechId": "en.y.yak.phrase",
+            "text": "y for yak",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.yak",
+          "animationId": "anim.yak",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.y"
+    },
+    {
+      "symbolId": "latn.Z",
+      "unicode": "Z",
+      "name": {
+        "speechId": "en.Z.name",
+        "text": "capital Z",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.Z.sound",
+        "text": "z, as in zebra",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "en.Z.zebra",
+          "locale": "en",
+          "word": "Zebra",
+          "phrase": {
+            "speechId": "en.Z.zebra.phrase",
+            "text": "Z for Zebra",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.zebra",
+          "animationId": "anim.zebra",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.Z"
+    },
+    {
+      "symbolId": "latn.z",
+      "unicode": "z",
+      "name": {
+        "speechId": "en.z.name",
+        "text": "small Z",
+        "ttsAllowed": true
+      },
+      "sound": {
+        "speechId": "en.z.sound",
+        "text": "z, as in zebra",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "en.z.zebra",
+          "locale": "en",
+          "word": "Zebra",
+          "phrase": {
+            "speechId": "en.z.zebra.phrase",
+            "text": "z for zebra",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.zebra",
+          "animationId": "anim.zebra",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.z"
+    }
+  ],
+  "phrases": [
+    {
+      "speechId": "en.try-again",
+      "text": "Nice try! Let's write it again.",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "en.not-sure",
+      "text": "I'm not sure what that was. Can you write it once more?",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "en.great",
+      "text": "Great writing!",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "en.out-of-range",
+      "text": "Let's use numbers from zero to one hundred.",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "en.well-done",
+      "text": "Well done! You wrote it yourself.",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "en.keep-going",
+      "text": "You're doing great. Keep going!",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "en.almost",
+      "text": "Almost! Let's try that one together again.",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "en.slow-down",
+      "text": "Let's write it slowly, one line at a time.",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "en.bigger",
+      "text": "Can you write it a little bigger?",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "en.finish-hint",
+      "text": "When you finish, wait a moment, or press Done.",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "en.start-hint",
+      "text": "Hold up one finger and write in the air.",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "en.hand-lost",
+      "text": "I can't see your hand. Come back into the picture.",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "en.break",
+      "text": "Time for a little break. Great work today!",
+      "ttsAllowed": true
+    }
+  ],
+  "assets": []
+}

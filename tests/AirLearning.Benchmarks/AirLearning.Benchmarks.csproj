@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+    <ProjectReference Include="../../src/Pxr.Core/Pxr.Core.csproj" />
+    <ProjectReference Include="../../src/AirLearning.Vision/AirLearning.Vision.csproj" />
+    <ProjectReference Include="../../src/AirLearning.Writing/AirLearning.Writing.csproj" />
+    <ProjectReference Include="../../src/AirLearning.Recognition/AirLearning.Recognition.csproj" />
+    <ProjectReference Include="../../src/AirLearning.Languages.English/AirLearning.Languages.English.csproj" />
+    <ProjectReference Include="../AirLearning.TestKit/AirLearning.TestKit.csproj" />
+  </ItemGroup>
+</Project>

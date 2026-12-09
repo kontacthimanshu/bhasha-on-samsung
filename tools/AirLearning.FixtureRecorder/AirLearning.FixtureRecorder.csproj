@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- DEV-ONLY: records consented, labelled trajectory fixtures (never images). Never shipped. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/AirLearning.Capture/AirLearning.Capture.csproj" />
+    <ProjectReference Include="../../src/AirLearning.Vision.Onnx/AirLearning.Vision.Onnx.csproj" />
+    <ProjectReference Include="../../src/AirLearning.Writing/AirLearning.Writing.csproj" />
+    <ProjectReference Include="../../src/AirLearning.Companion/AirLearning.Companion.csproj" />
+  </ItemGroup>
+</Project>

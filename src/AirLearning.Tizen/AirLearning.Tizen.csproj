@@ -1,0 +1,19 @@
+<Project Sdk="Tizen.NET.Sdk/1.2.1">
+  <!--
+    TV platform adapters (T007): direct Tizen camera provider, Tizen ML SingleShot runtime,
+    recorded-audio / TTS speech providers, settings and secret stores.
+    TFM is $(TvTizenTargetFramework) (default tizen80 = TizenFX API8 = Tizen platform 6.5, runs on 2022+ TVs; DEP-002).
+    Override with: dotnet build -p:TvTizenTargetFramework=tizen90
+  -->
+  <PropertyGroup>
+    <TargetFramework>$(TvTizenTargetFramework)</TargetFramework>
+    <OutputType>Library</OutputType>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AirLearning.Core/AirLearning.Core.csproj" />
+    <ProjectReference Include="../AirLearning.Capture/AirLearning.Capture.csproj" />
+    <ProjectReference Include="../AirLearning.Vision/AirLearning.Vision.csproj" />
+    <ProjectReference Include="../AirLearning.Education/AirLearning.Education.csproj" />
+  </ItemGroup>
+</Project>

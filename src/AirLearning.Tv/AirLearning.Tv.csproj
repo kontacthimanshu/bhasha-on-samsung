@@ -1,0 +1,47 @@
+<Project Sdk="Tizen.NET.Sdk/1.2.1">
+  <!--
+    Tizen.NUI TV application (T007, M26). Builds a signed .tpk.
+    - Default signing uses the Tizen SDK default certificate, which a retail Samsung TV REJECTS.
+      For a real TV pass a Samsung certificate profile:
+        dotnet build -c Release -p:AuthorPath=...\author.p12 -p:AuthorPass=... -p:DistributorPath=...\distributor.p12 -p:DistributorPass=...
+    - Direct TV camera path (requires the camera privilege, usually partner-level on TVs, research R2):
+        dotnet build -p:EnableDirectCamera=true
+  -->
+  <PropertyGroup>
+    <TargetFramework>$(TvTizenTargetFramework)</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>AirLearning.Tv</AssemblyName>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <TizenManifestFile Condition="'$(EnableDirectCamera)' == 'true'">tizen-manifest.direct-camera.xml</TizenManifestFile>
+    <DefineConstants Condition="'$(EnableDirectCamera)' == 'true'">$(DefineConstants);DIRECT_CAMERA</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Pxr.Core/Pxr.Core.csproj" />
+    <ProjectReference Include="../AirLearning.Core/AirLearning.Core.csproj" />
+    <ProjectReference Include="../AirLearning.Capture/AirLearning.Capture.csproj" />
+    <ProjectReference Include="../AirLearning.Vision/AirLearning.Vision.csproj" />
+    <ProjectReference Include="../AirLearning.Writing/AirLearning.Writing.csproj" />
+    <ProjectReference Include="../AirLearning.Recognition/AirLearning.Recognition.csproj" />
+    <ProjectReference Include="../AirLearning.Languages.English/AirLearning.Languages.English.csproj" />
+    <ProjectReference Include="../AirLearning.Languages.Hindi/AirLearning.Languages.Hindi.csproj" />
+    <ProjectReference Include="../AirLearning.Education/AirLearning.Education.csproj" />
+    <ProjectReference Include="../AirLearning.Tizen/AirLearning.Tizen.csproj" />
+  </ItemGroup>
+  <!-- DEBUG builds only: where DevLog sends startup lines (companion started with the tv-log option).
+       dotnet build -c Debug -p:DevLogHost=192.168.0.199 -->
+  <ItemGroup Condition="'$(Configuration)' == 'Debug' And '$(DevLogHost)' != ''">
+    <AssemblyMetadata Include="DevLogHost" Value="$(DevLogHost)" />
+  </ItemGroup>
+  <!-- Offline content, fonts and models are packaged into the .tpk res/ folder (FR-093). -->
+  <ItemGroup>
+    <TizenTpkUserIncludeFiles Include="../../content/**/*" Exclude="../../content/**/README.md">
+      <TizenTpkSubDir>res/content/%(RecursiveDir)</TizenTpkSubDir>
+    </TizenTpkUserIncludeFiles>
+  </ItemGroup>
+  <!-- Direct-camera builds track on the TV: verified TFLite models + manifest (sha256, tensor specs). -->
+  <ItemGroup Condition="'$(EnableDirectCamera)' == 'true'">
+    <TizenTpkUserIncludeFiles Include="../../models/*.tflite;../../models/models.tflite.json;../../models/LICENSE-Apache-2.0.txt">
+      <TizenTpkSubDir>res/models</TizenTpkSubDir>
+    </TizenTpkUserIncludeFiles>
+  </ItemGroup>
+</Project>

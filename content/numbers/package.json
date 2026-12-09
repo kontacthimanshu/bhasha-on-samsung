@@ -1,0 +1,3804 @@
+{
+  "packageId": "bhasha.content.numbers",
+  "version": "0.1.0",
+  "languageId": "mul",
+  "locales": [
+    "en-US",
+    "hi-IN"
+  ],
+  "scripts": [
+    "Latn",
+    "Deva"
+  ],
+  "review": {
+    "status": "draft",
+    "notes": "Generated draft (scripts/gen_numbers_content.py). English names for Latn and Hindi names for Deva. Hindi names need native-speaker review (DEP-003)."
+  },
+  "symbols": [
+    {
+      "symbolId": "latn.digit.0",
+      "unicode": "0",
+      "name": {
+        "speechId": "num.latn.digit.0.name",
+        "text": "zero",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.latn.0.apple",
+          "locale": "en-US",
+          "word": "0",
+          "phrase": {
+            "speechId": "num.latn.0.phrase",
+            "text": "Zero apples.",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.apple",
+          "animationId": "anim.count.apple",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.digit.0"
+    },
+    {
+      "symbolId": "deva.digit.0",
+      "unicode": "०",
+      "name": {
+        "speechId": "num.deva.digit.0.name",
+        "text": "शून्य",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.deva.0.apple",
+          "locale": "hi-IN",
+          "word": "०",
+          "phrase": {
+            "speechId": "num.deva.0.phrase",
+            "text": "शून्य सेब।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.apple",
+          "animationId": "anim.count.apple",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.digit.0"
+    },
+    {
+      "symbolId": "latn.digit.1",
+      "unicode": "1",
+      "name": {
+        "speechId": "num.latn.digit.1.name",
+        "text": "one",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.latn.1.sun",
+          "locale": "en-US",
+          "word": "1",
+          "phrase": {
+            "speechId": "num.latn.1.phrase",
+            "text": "One sun.",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.sun",
+          "animationId": "anim.count.sun",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.digit.1"
+    },
+    {
+      "symbolId": "deva.digit.1",
+      "unicode": "१",
+      "name": {
+        "speechId": "num.deva.digit.1.name",
+        "text": "एक",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.deva.1.sun",
+          "locale": "hi-IN",
+          "word": "१",
+          "phrase": {
+            "speechId": "num.deva.1.phrase",
+            "text": "एक सूरज।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.sun",
+          "animationId": "anim.count.sun",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.digit.1"
+    },
+    {
+      "symbolId": "latn.digit.2",
+      "unicode": "2",
+      "name": {
+        "speechId": "num.latn.digit.2.name",
+        "text": "two",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.latn.2.bird",
+          "locale": "en-US",
+          "word": "2",
+          "phrase": {
+            "speechId": "num.latn.2.phrase",
+            "text": "Two birds.",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.bird",
+          "animationId": "anim.count.bird",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.digit.2"
+    },
+    {
+      "symbolId": "deva.digit.2",
+      "unicode": "२",
+      "name": {
+        "speechId": "num.deva.digit.2.name",
+        "text": "दो",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.deva.2.bird",
+          "locale": "hi-IN",
+          "word": "२",
+          "phrase": {
+            "speechId": "num.deva.2.phrase",
+            "text": "दो पक्षी।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.bird",
+          "animationId": "anim.count.bird",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.digit.2"
+    },
+    {
+      "symbolId": "latn.digit.3",
+      "unicode": "3",
+      "name": {
+        "speechId": "num.latn.digit.3.name",
+        "text": "three",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.latn.3.balloon",
+          "locale": "en-US",
+          "word": "3",
+          "phrase": {
+            "speechId": "num.latn.3.phrase",
+            "text": "Three balloons.",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.balloon",
+          "animationId": "anim.count.balloon",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.digit.3"
+    },
+    {
+      "symbolId": "deva.digit.3",
+      "unicode": "३",
+      "name": {
+        "speechId": "num.deva.digit.3.name",
+        "text": "तीन",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.deva.3.balloon",
+          "locale": "hi-IN",
+          "word": "३",
+          "phrase": {
+            "speechId": "num.deva.3.phrase",
+            "text": "तीन गुब्बारे।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.balloon",
+          "animationId": "anim.count.balloon",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.digit.3"
+    },
+    {
+      "symbolId": "latn.digit.4",
+      "unicode": "4",
+      "name": {
+        "speechId": "num.latn.digit.4.name",
+        "text": "four",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.latn.4.fish",
+          "locale": "en-US",
+          "word": "4",
+          "phrase": {
+            "speechId": "num.latn.4.phrase",
+            "text": "Four fishs.",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.fish",
+          "animationId": "anim.count.fish",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.digit.4"
+    },
+    {
+      "symbolId": "deva.digit.4",
+      "unicode": "४",
+      "name": {
+        "speechId": "num.deva.digit.4.name",
+        "text": "चार",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.deva.4.fish",
+          "locale": "hi-IN",
+          "word": "४",
+          "phrase": {
+            "speechId": "num.deva.4.phrase",
+            "text": "चार मछलियाँ।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.fish",
+          "animationId": "anim.count.fish",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.digit.4"
+    },
+    {
+      "symbolId": "latn.digit.5",
+      "unicode": "5",
+      "name": {
+        "speechId": "num.latn.digit.5.name",
+        "text": "five",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.latn.5.apple",
+          "locale": "en-US",
+          "word": "5",
+          "phrase": {
+            "speechId": "num.latn.5.phrase",
+            "text": "Five apples.",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.apple",
+          "animationId": "anim.count.apple",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.digit.5"
+    },
+    {
+      "symbolId": "deva.digit.5",
+      "unicode": "५",
+      "name": {
+        "speechId": "num.deva.digit.5.name",
+        "text": "पाँच",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.deva.5.apple",
+          "locale": "hi-IN",
+          "word": "५",
+          "phrase": {
+            "speechId": "num.deva.5.phrase",
+            "text": "पाँच सेब।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.apple",
+          "animationId": "anim.count.apple",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.digit.5"
+    },
+    {
+      "symbolId": "latn.digit.6",
+      "unicode": "6",
+      "name": {
+        "speechId": "num.latn.digit.6.name",
+        "text": "six",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.latn.6.ball",
+          "locale": "en-US",
+          "word": "6",
+          "phrase": {
+            "speechId": "num.latn.6.phrase",
+            "text": "Six balls.",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.ball",
+          "animationId": "anim.count.ball",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.digit.6"
+    },
+    {
+      "symbolId": "deva.digit.6",
+      "unicode": "६",
+      "name": {
+        "speechId": "num.deva.digit.6.name",
+        "text": "छह",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.deva.6.ball",
+          "locale": "hi-IN",
+          "word": "६",
+          "phrase": {
+            "speechId": "num.deva.6.phrase",
+            "text": "छह गेंदें।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.ball",
+          "animationId": "anim.count.ball",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.digit.6"
+    },
+    {
+      "symbolId": "latn.digit.7",
+      "unicode": "7",
+      "name": {
+        "speechId": "num.latn.digit.7.name",
+        "text": "seven",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.latn.7.star",
+          "locale": "en-US",
+          "word": "7",
+          "phrase": {
+            "speechId": "num.latn.7.phrase",
+            "text": "Seven stars.",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.star",
+          "animationId": "anim.count.star",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.digit.7"
+    },
+    {
+      "symbolId": "deva.digit.7",
+      "unicode": "७",
+      "name": {
+        "speechId": "num.deva.digit.7.name",
+        "text": "सात",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.deva.7.star",
+          "locale": "hi-IN",
+          "word": "७",
+          "phrase": {
+            "speechId": "num.deva.7.phrase",
+            "text": "सात तारे।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.star",
+          "animationId": "anim.count.star",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.digit.7"
+    },
+    {
+      "symbolId": "latn.digit.8",
+      "unicode": "8",
+      "name": {
+        "speechId": "num.latn.digit.8.name",
+        "text": "eight",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.latn.8.balloon",
+          "locale": "en-US",
+          "word": "8",
+          "phrase": {
+            "speechId": "num.latn.8.phrase",
+            "text": "Eight balloons.",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.balloon",
+          "animationId": "anim.count.balloon",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.digit.8"
+    },
+    {
+      "symbolId": "deva.digit.8",
+      "unicode": "८",
+      "name": {
+        "speechId": "num.deva.digit.8.name",
+        "text": "आठ",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.deva.8.balloon",
+          "locale": "hi-IN",
+          "word": "८",
+          "phrase": {
+            "speechId": "num.deva.8.phrase",
+            "text": "आठ गुब्बारे।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.balloon",
+          "animationId": "anim.count.balloon",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.digit.8"
+    },
+    {
+      "symbolId": "latn.digit.9",
+      "unicode": "9",
+      "name": {
+        "speechId": "num.latn.digit.9.name",
+        "text": "nine",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.latn.9.fish",
+          "locale": "en-US",
+          "word": "9",
+          "phrase": {
+            "speechId": "num.latn.9.phrase",
+            "text": "Nine fishs.",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.fish",
+          "animationId": "anim.count.fish",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.latn.digit.9"
+    },
+    {
+      "symbolId": "deva.digit.9",
+      "unicode": "९",
+      "name": {
+        "speechId": "num.deva.digit.9.name",
+        "text": "नौ",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "num.deva.9.fish",
+          "locale": "hi-IN",
+          "word": "९",
+          "phrase": {
+            "speechId": "num.deva.9.phrase",
+            "text": "नौ मछलियाँ।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.fish",
+          "animationId": "anim.count.fish",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.digit.9"
+    }
+  ],
+  "numbers": [
+    {
+      "value": 0,
+      "script": "Latn",
+      "text": "0",
+      "name": {
+        "speechId": "num.en.0",
+        "text": "Zero.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.basket-empty",
+        "animationId": "anim.count.empty",
+        "count": 0,
+        "zeroExplanation": {
+          "speechId": "num.en.zero.explain",
+          "text": "Zero means none at all. The basket is empty!",
+          "ttsAllowed": true
+        }
+      }
+    },
+    {
+      "value": 0,
+      "script": "Deva",
+      "text": "०",
+      "name": {
+        "speechId": "num.hi.0",
+        "text": "शून्य।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.basket-empty",
+        "animationId": "anim.count.empty",
+        "count": 0,
+        "zeroExplanation": {
+          "speechId": "num.hi.zero.explain",
+          "text": "शून्य का मतलब है कुछ भी नहीं। टोकरी खाली है!",
+          "ttsAllowed": true
+        }
+      }
+    },
+    {
+      "value": 1,
+      "script": "Latn",
+      "text": "1",
+      "name": {
+        "speechId": "num.en.1",
+        "text": "One.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.sun",
+        "animationId": "anim.count.sun",
+        "count": 1,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 1,
+      "script": "Deva",
+      "text": "१",
+      "name": {
+        "speechId": "num.hi.1",
+        "text": "एक।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.sun",
+        "animationId": "anim.count.sun",
+        "count": 1,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 2,
+      "script": "Latn",
+      "text": "2",
+      "name": {
+        "speechId": "num.en.2",
+        "text": "Two.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.bird",
+        "animationId": "anim.count.bird",
+        "count": 2,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 2,
+      "script": "Deva",
+      "text": "२",
+      "name": {
+        "speechId": "num.hi.2",
+        "text": "दो।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.bird",
+        "animationId": "anim.count.bird",
+        "count": 2,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 3,
+      "script": "Latn",
+      "text": "3",
+      "name": {
+        "speechId": "num.en.3",
+        "text": "Three.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 3,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 3,
+      "script": "Deva",
+      "text": "३",
+      "name": {
+        "speechId": "num.hi.3",
+        "text": "तीन।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 3,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 4,
+      "script": "Latn",
+      "text": "4",
+      "name": {
+        "speechId": "num.en.4",
+        "text": "Four.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 4,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 4,
+      "script": "Deva",
+      "text": "४",
+      "name": {
+        "speechId": "num.hi.4",
+        "text": "चार।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 4,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 5,
+      "script": "Latn",
+      "text": "5",
+      "name": {
+        "speechId": "num.en.5",
+        "text": "Five.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 5,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 5,
+      "script": "Deva",
+      "text": "५",
+      "name": {
+        "speechId": "num.hi.5",
+        "text": "पाँच।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 5,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 6,
+      "script": "Latn",
+      "text": "6",
+      "name": {
+        "speechId": "num.en.6",
+        "text": "Six.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 6,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 6,
+      "script": "Deva",
+      "text": "६",
+      "name": {
+        "speechId": "num.hi.6",
+        "text": "छह।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 6,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 7,
+      "script": "Latn",
+      "text": "7",
+      "name": {
+        "speechId": "num.en.7",
+        "text": "Seven.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 7,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 7,
+      "script": "Deva",
+      "text": "७",
+      "name": {
+        "speechId": "num.hi.7",
+        "text": "सात।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 7,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 8,
+      "script": "Latn",
+      "text": "8",
+      "name": {
+        "speechId": "num.en.8",
+        "text": "Eight.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 8,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 8,
+      "script": "Deva",
+      "text": "८",
+      "name": {
+        "speechId": "num.hi.8",
+        "text": "आठ।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 8,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 9,
+      "script": "Latn",
+      "text": "9",
+      "name": {
+        "speechId": "num.en.9",
+        "text": "Nine.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 9,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 9,
+      "script": "Deva",
+      "text": "९",
+      "name": {
+        "speechId": "num.hi.9",
+        "text": "नौ।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 9,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 10,
+      "script": "Latn",
+      "text": "10",
+      "name": {
+        "speechId": "num.en.10",
+        "text": "Ten.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 10,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 10,
+      "script": "Deva",
+      "text": "१०",
+      "name": {
+        "speechId": "num.hi.10",
+        "text": "दस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 10,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 11,
+      "script": "Latn",
+      "text": "11",
+      "name": {
+        "speechId": "num.en.11",
+        "text": "Eleven.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 11,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 11,
+      "script": "Deva",
+      "text": "११",
+      "name": {
+        "speechId": "num.hi.11",
+        "text": "ग्यारह।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 11,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 12,
+      "script": "Latn",
+      "text": "12",
+      "name": {
+        "speechId": "num.en.12",
+        "text": "Twelve.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 12,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 12,
+      "script": "Deva",
+      "text": "१२",
+      "name": {
+        "speechId": "num.hi.12",
+        "text": "बारह।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 12,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 13,
+      "script": "Latn",
+      "text": "13",
+      "name": {
+        "speechId": "num.en.13",
+        "text": "Thirteen.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 13,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 13,
+      "script": "Deva",
+      "text": "१३",
+      "name": {
+        "speechId": "num.hi.13",
+        "text": "तेरह।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 13,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 14,
+      "script": "Latn",
+      "text": "14",
+      "name": {
+        "speechId": "num.en.14",
+        "text": "Fourteen.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 14,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 14,
+      "script": "Deva",
+      "text": "१४",
+      "name": {
+        "speechId": "num.hi.14",
+        "text": "चौदह।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 14,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 15,
+      "script": "Latn",
+      "text": "15",
+      "name": {
+        "speechId": "num.en.15",
+        "text": "Fifteen.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 15,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 15,
+      "script": "Deva",
+      "text": "१५",
+      "name": {
+        "speechId": "num.hi.15",
+        "text": "पंद्रह।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 15,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 16,
+      "script": "Latn",
+      "text": "16",
+      "name": {
+        "speechId": "num.en.16",
+        "text": "Sixteen.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 16,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 16,
+      "script": "Deva",
+      "text": "१६",
+      "name": {
+        "speechId": "num.hi.16",
+        "text": "सोलह।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 16,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 17,
+      "script": "Latn",
+      "text": "17",
+      "name": {
+        "speechId": "num.en.17",
+        "text": "Seventeen.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 17,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 17,
+      "script": "Deva",
+      "text": "१७",
+      "name": {
+        "speechId": "num.hi.17",
+        "text": "सत्रह।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 17,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 18,
+      "script": "Latn",
+      "text": "18",
+      "name": {
+        "speechId": "num.en.18",
+        "text": "Eighteen.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 18,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 18,
+      "script": "Deva",
+      "text": "१८",
+      "name": {
+        "speechId": "num.hi.18",
+        "text": "अठारह।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 18,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 19,
+      "script": "Latn",
+      "text": "19",
+      "name": {
+        "speechId": "num.en.19",
+        "text": "Nineteen.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 19,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 19,
+      "script": "Deva",
+      "text": "१९",
+      "name": {
+        "speechId": "num.hi.19",
+        "text": "उन्नीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 19,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 20,
+      "script": "Latn",
+      "text": "20",
+      "name": {
+        "speechId": "num.en.20",
+        "text": "Twenty.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 20,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 20,
+      "script": "Deva",
+      "text": "२०",
+      "name": {
+        "speechId": "num.hi.20",
+        "text": "बीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 20,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 21,
+      "script": "Latn",
+      "text": "21",
+      "name": {
+        "speechId": "num.en.21",
+        "text": "Twenty-one.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 21,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 21,
+      "script": "Deva",
+      "text": "२१",
+      "name": {
+        "speechId": "num.hi.21",
+        "text": "इक्कीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 21,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 22,
+      "script": "Latn",
+      "text": "22",
+      "name": {
+        "speechId": "num.en.22",
+        "text": "Twenty-two.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 22,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 22,
+      "script": "Deva",
+      "text": "२२",
+      "name": {
+        "speechId": "num.hi.22",
+        "text": "बाईस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 22,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 23,
+      "script": "Latn",
+      "text": "23",
+      "name": {
+        "speechId": "num.en.23",
+        "text": "Twenty-three.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 23,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 23,
+      "script": "Deva",
+      "text": "२३",
+      "name": {
+        "speechId": "num.hi.23",
+        "text": "तेईस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 23,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 24,
+      "script": "Latn",
+      "text": "24",
+      "name": {
+        "speechId": "num.en.24",
+        "text": "Twenty-four.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 24,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 24,
+      "script": "Deva",
+      "text": "२४",
+      "name": {
+        "speechId": "num.hi.24",
+        "text": "चौबीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 24,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 25,
+      "script": "Latn",
+      "text": "25",
+      "name": {
+        "speechId": "num.en.25",
+        "text": "Twenty-five.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 25,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 25,
+      "script": "Deva",
+      "text": "२५",
+      "name": {
+        "speechId": "num.hi.25",
+        "text": "पच्चीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 25,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 26,
+      "script": "Latn",
+      "text": "26",
+      "name": {
+        "speechId": "num.en.26",
+        "text": "Twenty-six.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 26,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 26,
+      "script": "Deva",
+      "text": "२६",
+      "name": {
+        "speechId": "num.hi.26",
+        "text": "छब्बीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 26,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 27,
+      "script": "Latn",
+      "text": "27",
+      "name": {
+        "speechId": "num.en.27",
+        "text": "Twenty-seven.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 27,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 27,
+      "script": "Deva",
+      "text": "२७",
+      "name": {
+        "speechId": "num.hi.27",
+        "text": "सत्ताईस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 27,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 28,
+      "script": "Latn",
+      "text": "28",
+      "name": {
+        "speechId": "num.en.28",
+        "text": "Twenty-eight.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 28,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 28,
+      "script": "Deva",
+      "text": "२८",
+      "name": {
+        "speechId": "num.hi.28",
+        "text": "अट्ठाईस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 28,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 29,
+      "script": "Latn",
+      "text": "29",
+      "name": {
+        "speechId": "num.en.29",
+        "text": "Twenty-nine.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 29,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 29,
+      "script": "Deva",
+      "text": "२९",
+      "name": {
+        "speechId": "num.hi.29",
+        "text": "उनतीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 29,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 30,
+      "script": "Latn",
+      "text": "30",
+      "name": {
+        "speechId": "num.en.30",
+        "text": "Thirty.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 30,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 30,
+      "script": "Deva",
+      "text": "३०",
+      "name": {
+        "speechId": "num.hi.30",
+        "text": "तीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 30,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 31,
+      "script": "Latn",
+      "text": "31",
+      "name": {
+        "speechId": "num.en.31",
+        "text": "Thirty-one.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 31,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 31,
+      "script": "Deva",
+      "text": "३१",
+      "name": {
+        "speechId": "num.hi.31",
+        "text": "इकतीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 31,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 32,
+      "script": "Latn",
+      "text": "32",
+      "name": {
+        "speechId": "num.en.32",
+        "text": "Thirty-two.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 32,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 32,
+      "script": "Deva",
+      "text": "३२",
+      "name": {
+        "speechId": "num.hi.32",
+        "text": "बत्तीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 32,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 33,
+      "script": "Latn",
+      "text": "33",
+      "name": {
+        "speechId": "num.en.33",
+        "text": "Thirty-three.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 33,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 33,
+      "script": "Deva",
+      "text": "३३",
+      "name": {
+        "speechId": "num.hi.33",
+        "text": "तैंतीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 33,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 34,
+      "script": "Latn",
+      "text": "34",
+      "name": {
+        "speechId": "num.en.34",
+        "text": "Thirty-four.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 34,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 34,
+      "script": "Deva",
+      "text": "३४",
+      "name": {
+        "speechId": "num.hi.34",
+        "text": "चौंतीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 34,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 35,
+      "script": "Latn",
+      "text": "35",
+      "name": {
+        "speechId": "num.en.35",
+        "text": "Thirty-five.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 35,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 35,
+      "script": "Deva",
+      "text": "३५",
+      "name": {
+        "speechId": "num.hi.35",
+        "text": "पैंतीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 35,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 36,
+      "script": "Latn",
+      "text": "36",
+      "name": {
+        "speechId": "num.en.36",
+        "text": "Thirty-six.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 36,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 36,
+      "script": "Deva",
+      "text": "३६",
+      "name": {
+        "speechId": "num.hi.36",
+        "text": "छत्तीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 36,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 37,
+      "script": "Latn",
+      "text": "37",
+      "name": {
+        "speechId": "num.en.37",
+        "text": "Thirty-seven.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 37,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 37,
+      "script": "Deva",
+      "text": "३७",
+      "name": {
+        "speechId": "num.hi.37",
+        "text": "सैंतीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 37,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 38,
+      "script": "Latn",
+      "text": "38",
+      "name": {
+        "speechId": "num.en.38",
+        "text": "Thirty-eight.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 38,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 38,
+      "script": "Deva",
+      "text": "३८",
+      "name": {
+        "speechId": "num.hi.38",
+        "text": "अड़तीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 38,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 39,
+      "script": "Latn",
+      "text": "39",
+      "name": {
+        "speechId": "num.en.39",
+        "text": "Thirty-nine.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 39,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 39,
+      "script": "Deva",
+      "text": "३९",
+      "name": {
+        "speechId": "num.hi.39",
+        "text": "उनतालीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 39,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 40,
+      "script": "Latn",
+      "text": "40",
+      "name": {
+        "speechId": "num.en.40",
+        "text": "Forty.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 40,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 40,
+      "script": "Deva",
+      "text": "४०",
+      "name": {
+        "speechId": "num.hi.40",
+        "text": "चालीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 40,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 41,
+      "script": "Latn",
+      "text": "41",
+      "name": {
+        "speechId": "num.en.41",
+        "text": "Forty-one.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 41,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 41,
+      "script": "Deva",
+      "text": "४१",
+      "name": {
+        "speechId": "num.hi.41",
+        "text": "इकतालीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 41,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 42,
+      "script": "Latn",
+      "text": "42",
+      "name": {
+        "speechId": "num.en.42",
+        "text": "Forty-two.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 42,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 42,
+      "script": "Deva",
+      "text": "४२",
+      "name": {
+        "speechId": "num.hi.42",
+        "text": "बयालीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 42,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 43,
+      "script": "Latn",
+      "text": "43",
+      "name": {
+        "speechId": "num.en.43",
+        "text": "Forty-three.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 43,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 43,
+      "script": "Deva",
+      "text": "४३",
+      "name": {
+        "speechId": "num.hi.43",
+        "text": "तैंतालीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 43,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 44,
+      "script": "Latn",
+      "text": "44",
+      "name": {
+        "speechId": "num.en.44",
+        "text": "Forty-four.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 44,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 44,
+      "script": "Deva",
+      "text": "४४",
+      "name": {
+        "speechId": "num.hi.44",
+        "text": "चवालीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 44,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 45,
+      "script": "Latn",
+      "text": "45",
+      "name": {
+        "speechId": "num.en.45",
+        "text": "Forty-five.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 45,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 45,
+      "script": "Deva",
+      "text": "४५",
+      "name": {
+        "speechId": "num.hi.45",
+        "text": "पैंतालीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 45,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 46,
+      "script": "Latn",
+      "text": "46",
+      "name": {
+        "speechId": "num.en.46",
+        "text": "Forty-six.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 46,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 46,
+      "script": "Deva",
+      "text": "४६",
+      "name": {
+        "speechId": "num.hi.46",
+        "text": "छियालीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 46,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 47,
+      "script": "Latn",
+      "text": "47",
+      "name": {
+        "speechId": "num.en.47",
+        "text": "Forty-seven.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 47,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 47,
+      "script": "Deva",
+      "text": "४७",
+      "name": {
+        "speechId": "num.hi.47",
+        "text": "सैंतालीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 47,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 48,
+      "script": "Latn",
+      "text": "48",
+      "name": {
+        "speechId": "num.en.48",
+        "text": "Forty-eight.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 48,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 48,
+      "script": "Deva",
+      "text": "४८",
+      "name": {
+        "speechId": "num.hi.48",
+        "text": "अड़तालीस।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 48,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 49,
+      "script": "Latn",
+      "text": "49",
+      "name": {
+        "speechId": "num.en.49",
+        "text": "Forty-nine.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 49,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 49,
+      "script": "Deva",
+      "text": "४९",
+      "name": {
+        "speechId": "num.hi.49",
+        "text": "उनचास।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 49,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 50,
+      "script": "Latn",
+      "text": "50",
+      "name": {
+        "speechId": "num.en.50",
+        "text": "Fifty.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 50,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 50,
+      "script": "Deva",
+      "text": "५०",
+      "name": {
+        "speechId": "num.hi.50",
+        "text": "पचास।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 50,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 51,
+      "script": "Latn",
+      "text": "51",
+      "name": {
+        "speechId": "num.en.51",
+        "text": "Fifty-one.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 51,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 51,
+      "script": "Deva",
+      "text": "५१",
+      "name": {
+        "speechId": "num.hi.51",
+        "text": "इक्यावन।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 51,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 52,
+      "script": "Latn",
+      "text": "52",
+      "name": {
+        "speechId": "num.en.52",
+        "text": "Fifty-two.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 52,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 52,
+      "script": "Deva",
+      "text": "५२",
+      "name": {
+        "speechId": "num.hi.52",
+        "text": "बावन।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 52,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 53,
+      "script": "Latn",
+      "text": "53",
+      "name": {
+        "speechId": "num.en.53",
+        "text": "Fifty-three.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 53,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 53,
+      "script": "Deva",
+      "text": "५३",
+      "name": {
+        "speechId": "num.hi.53",
+        "text": "तिरपन।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 53,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 54,
+      "script": "Latn",
+      "text": "54",
+      "name": {
+        "speechId": "num.en.54",
+        "text": "Fifty-four.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 54,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 54,
+      "script": "Deva",
+      "text": "५४",
+      "name": {
+        "speechId": "num.hi.54",
+        "text": "चौवन।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 54,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 55,
+      "script": "Latn",
+      "text": "55",
+      "name": {
+        "speechId": "num.en.55",
+        "text": "Fifty-five.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 55,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 55,
+      "script": "Deva",
+      "text": "५५",
+      "name": {
+        "speechId": "num.hi.55",
+        "text": "पचपन।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 55,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 56,
+      "script": "Latn",
+      "text": "56",
+      "name": {
+        "speechId": "num.en.56",
+        "text": "Fifty-six.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 56,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 56,
+      "script": "Deva",
+      "text": "५६",
+      "name": {
+        "speechId": "num.hi.56",
+        "text": "छप्पन।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 56,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 57,
+      "script": "Latn",
+      "text": "57",
+      "name": {
+        "speechId": "num.en.57",
+        "text": "Fifty-seven.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 57,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 57,
+      "script": "Deva",
+      "text": "५७",
+      "name": {
+        "speechId": "num.hi.57",
+        "text": "सत्तावन।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 57,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 58,
+      "script": "Latn",
+      "text": "58",
+      "name": {
+        "speechId": "num.en.58",
+        "text": "Fifty-eight.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 58,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 58,
+      "script": "Deva",
+      "text": "५८",
+      "name": {
+        "speechId": "num.hi.58",
+        "text": "अट्ठावन।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 58,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 59,
+      "script": "Latn",
+      "text": "59",
+      "name": {
+        "speechId": "num.en.59",
+        "text": "Fifty-nine.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 59,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 59,
+      "script": "Deva",
+      "text": "५९",
+      "name": {
+        "speechId": "num.hi.59",
+        "text": "उनसठ।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 59,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 60,
+      "script": "Latn",
+      "text": "60",
+      "name": {
+        "speechId": "num.en.60",
+        "text": "Sixty.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 60,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 60,
+      "script": "Deva",
+      "text": "६०",
+      "name": {
+        "speechId": "num.hi.60",
+        "text": "साठ।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 60,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 61,
+      "script": "Latn",
+      "text": "61",
+      "name": {
+        "speechId": "num.en.61",
+        "text": "Sixty-one.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 61,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 61,
+      "script": "Deva",
+      "text": "६१",
+      "name": {
+        "speechId": "num.hi.61",
+        "text": "इकसठ।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 61,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 62,
+      "script": "Latn",
+      "text": "62",
+      "name": {
+        "speechId": "num.en.62",
+        "text": "Sixty-two.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 62,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 62,
+      "script": "Deva",
+      "text": "६२",
+      "name": {
+        "speechId": "num.hi.62",
+        "text": "बासठ।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 62,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 63,
+      "script": "Latn",
+      "text": "63",
+      "name": {
+        "speechId": "num.en.63",
+        "text": "Sixty-three.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 63,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 63,
+      "script": "Deva",
+      "text": "६३",
+      "name": {
+        "speechId": "num.hi.63",
+        "text": "तिरसठ।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 63,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 64,
+      "script": "Latn",
+      "text": "64",
+      "name": {
+        "speechId": "num.en.64",
+        "text": "Sixty-four.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 64,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 64,
+      "script": "Deva",
+      "text": "६४",
+      "name": {
+        "speechId": "num.hi.64",
+        "text": "चौंसठ।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 64,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 65,
+      "script": "Latn",
+      "text": "65",
+      "name": {
+        "speechId": "num.en.65",
+        "text": "Sixty-five.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 65,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 65,
+      "script": "Deva",
+      "text": "६५",
+      "name": {
+        "speechId": "num.hi.65",
+        "text": "पैंसठ।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 65,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 66,
+      "script": "Latn",
+      "text": "66",
+      "name": {
+        "speechId": "num.en.66",
+        "text": "Sixty-six.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 66,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 66,
+      "script": "Deva",
+      "text": "६६",
+      "name": {
+        "speechId": "num.hi.66",
+        "text": "छियासठ।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 66,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 67,
+      "script": "Latn",
+      "text": "67",
+      "name": {
+        "speechId": "num.en.67",
+        "text": "Sixty-seven.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 67,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 67,
+      "script": "Deva",
+      "text": "६७",
+      "name": {
+        "speechId": "num.hi.67",
+        "text": "सड़सठ।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 67,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 68,
+      "script": "Latn",
+      "text": "68",
+      "name": {
+        "speechId": "num.en.68",
+        "text": "Sixty-eight.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 68,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 68,
+      "script": "Deva",
+      "text": "६८",
+      "name": {
+        "speechId": "num.hi.68",
+        "text": "अड़सठ।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 68,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 69,
+      "script": "Latn",
+      "text": "69",
+      "name": {
+        "speechId": "num.en.69",
+        "text": "Sixty-nine.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 69,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 69,
+      "script": "Deva",
+      "text": "६९",
+      "name": {
+        "speechId": "num.hi.69",
+        "text": "उनहत्तर।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 69,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 70,
+      "script": "Latn",
+      "text": "70",
+      "name": {
+        "speechId": "num.en.70",
+        "text": "Seventy.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 70,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 70,
+      "script": "Deva",
+      "text": "७०",
+      "name": {
+        "speechId": "num.hi.70",
+        "text": "सत्तर।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 70,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 71,
+      "script": "Latn",
+      "text": "71",
+      "name": {
+        "speechId": "num.en.71",
+        "text": "Seventy-one.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 71,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 71,
+      "script": "Deva",
+      "text": "७१",
+      "name": {
+        "speechId": "num.hi.71",
+        "text": "इकहत्तर।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 71,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 72,
+      "script": "Latn",
+      "text": "72",
+      "name": {
+        "speechId": "num.en.72",
+        "text": "Seventy-two.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 72,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 72,
+      "script": "Deva",
+      "text": "७२",
+      "name": {
+        "speechId": "num.hi.72",
+        "text": "बहत्तर।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 72,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 73,
+      "script": "Latn",
+      "text": "73",
+      "name": {
+        "speechId": "num.en.73",
+        "text": "Seventy-three.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 73,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 73,
+      "script": "Deva",
+      "text": "७३",
+      "name": {
+        "speechId": "num.hi.73",
+        "text": "तिहत्तर।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 73,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 74,
+      "script": "Latn",
+      "text": "74",
+      "name": {
+        "speechId": "num.en.74",
+        "text": "Seventy-four.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 74,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 74,
+      "script": "Deva",
+      "text": "७४",
+      "name": {
+        "speechId": "num.hi.74",
+        "text": "चौहत्तर।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 74,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 75,
+      "script": "Latn",
+      "text": "75",
+      "name": {
+        "speechId": "num.en.75",
+        "text": "Seventy-five.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 75,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 75,
+      "script": "Deva",
+      "text": "७५",
+      "name": {
+        "speechId": "num.hi.75",
+        "text": "पचहत्तर।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 75,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 76,
+      "script": "Latn",
+      "text": "76",
+      "name": {
+        "speechId": "num.en.76",
+        "text": "Seventy-six.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 76,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 76,
+      "script": "Deva",
+      "text": "७६",
+      "name": {
+        "speechId": "num.hi.76",
+        "text": "छिहत्तर।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 76,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 77,
+      "script": "Latn",
+      "text": "77",
+      "name": {
+        "speechId": "num.en.77",
+        "text": "Seventy-seven.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 77,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 77,
+      "script": "Deva",
+      "text": "७७",
+      "name": {
+        "speechId": "num.hi.77",
+        "text": "सतहत्तर।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 77,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 78,
+      "script": "Latn",
+      "text": "78",
+      "name": {
+        "speechId": "num.en.78",
+        "text": "Seventy-eight.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 78,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 78,
+      "script": "Deva",
+      "text": "७८",
+      "name": {
+        "speechId": "num.hi.78",
+        "text": "अठहत्तर।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 78,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 79,
+      "script": "Latn",
+      "text": "79",
+      "name": {
+        "speechId": "num.en.79",
+        "text": "Seventy-nine.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 79,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 79,
+      "script": "Deva",
+      "text": "७९",
+      "name": {
+        "speechId": "num.hi.79",
+        "text": "उन्यासी।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 79,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 80,
+      "script": "Latn",
+      "text": "80",
+      "name": {
+        "speechId": "num.en.80",
+        "text": "Eighty.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 80,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 80,
+      "script": "Deva",
+      "text": "८०",
+      "name": {
+        "speechId": "num.hi.80",
+        "text": "अस्सी।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 80,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 81,
+      "script": "Latn",
+      "text": "81",
+      "name": {
+        "speechId": "num.en.81",
+        "text": "Eighty-one.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 81,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 81,
+      "script": "Deva",
+      "text": "८१",
+      "name": {
+        "speechId": "num.hi.81",
+        "text": "इक्यासी।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 81,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 82,
+      "script": "Latn",
+      "text": "82",
+      "name": {
+        "speechId": "num.en.82",
+        "text": "Eighty-two.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 82,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 82,
+      "script": "Deva",
+      "text": "८२",
+      "name": {
+        "speechId": "num.hi.82",
+        "text": "बयासी।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 82,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 83,
+      "script": "Latn",
+      "text": "83",
+      "name": {
+        "speechId": "num.en.83",
+        "text": "Eighty-three.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 83,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 83,
+      "script": "Deva",
+      "text": "८३",
+      "name": {
+        "speechId": "num.hi.83",
+        "text": "तिरासी।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 83,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 84,
+      "script": "Latn",
+      "text": "84",
+      "name": {
+        "speechId": "num.en.84",
+        "text": "Eighty-four.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 84,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 84,
+      "script": "Deva",
+      "text": "८४",
+      "name": {
+        "speechId": "num.hi.84",
+        "text": "चौरासी।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 84,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 85,
+      "script": "Latn",
+      "text": "85",
+      "name": {
+        "speechId": "num.en.85",
+        "text": "Eighty-five.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 85,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 85,
+      "script": "Deva",
+      "text": "८५",
+      "name": {
+        "speechId": "num.hi.85",
+        "text": "पचासी।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 85,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 86,
+      "script": "Latn",
+      "text": "86",
+      "name": {
+        "speechId": "num.en.86",
+        "text": "Eighty-six.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 86,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 86,
+      "script": "Deva",
+      "text": "८६",
+      "name": {
+        "speechId": "num.hi.86",
+        "text": "छियासी।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 86,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 87,
+      "script": "Latn",
+      "text": "87",
+      "name": {
+        "speechId": "num.en.87",
+        "text": "Eighty-seven.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 87,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 87,
+      "script": "Deva",
+      "text": "८७",
+      "name": {
+        "speechId": "num.hi.87",
+        "text": "सत्तासी।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 87,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 88,
+      "script": "Latn",
+      "text": "88",
+      "name": {
+        "speechId": "num.en.88",
+        "text": "Eighty-eight.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 88,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 88,
+      "script": "Deva",
+      "text": "८८",
+      "name": {
+        "speechId": "num.hi.88",
+        "text": "अट्ठासी।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 88,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 89,
+      "script": "Latn",
+      "text": "89",
+      "name": {
+        "speechId": "num.en.89",
+        "text": "Eighty-nine.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 89,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 89,
+      "script": "Deva",
+      "text": "८९",
+      "name": {
+        "speechId": "num.hi.89",
+        "text": "नवासी।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 89,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 90,
+      "script": "Latn",
+      "text": "90",
+      "name": {
+        "speechId": "num.en.90",
+        "text": "Ninety.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 90,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 90,
+      "script": "Deva",
+      "text": "९०",
+      "name": {
+        "speechId": "num.hi.90",
+        "text": "नब्बे।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 90,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 91,
+      "script": "Latn",
+      "text": "91",
+      "name": {
+        "speechId": "num.en.91",
+        "text": "Ninety-one.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 91,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 91,
+      "script": "Deva",
+      "text": "९१",
+      "name": {
+        "speechId": "num.hi.91",
+        "text": "इक्यानवे।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 91,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 92,
+      "script": "Latn",
+      "text": "92",
+      "name": {
+        "speechId": "num.en.92",
+        "text": "Ninety-two.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 92,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 92,
+      "script": "Deva",
+      "text": "९२",
+      "name": {
+        "speechId": "num.hi.92",
+        "text": "बानवे।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 92,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 93,
+      "script": "Latn",
+      "text": "93",
+      "name": {
+        "speechId": "num.en.93",
+        "text": "Ninety-three.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 93,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 93,
+      "script": "Deva",
+      "text": "९३",
+      "name": {
+        "speechId": "num.hi.93",
+        "text": "तिरानवे।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 93,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 94,
+      "script": "Latn",
+      "text": "94",
+      "name": {
+        "speechId": "num.en.94",
+        "text": "Ninety-four.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 94,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 94,
+      "script": "Deva",
+      "text": "९४",
+      "name": {
+        "speechId": "num.hi.94",
+        "text": "चौरानवे।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 94,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 95,
+      "script": "Latn",
+      "text": "95",
+      "name": {
+        "speechId": "num.en.95",
+        "text": "Ninety-five.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 95,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 95,
+      "script": "Deva",
+      "text": "९५",
+      "name": {
+        "speechId": "num.hi.95",
+        "text": "पंचानवे।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.apple",
+        "animationId": "anim.count.apple",
+        "count": 95,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 96,
+      "script": "Latn",
+      "text": "96",
+      "name": {
+        "speechId": "num.en.96",
+        "text": "Ninety-six.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 96,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 96,
+      "script": "Deva",
+      "text": "९६",
+      "name": {
+        "speechId": "num.hi.96",
+        "text": "छियानवे।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.ball",
+        "animationId": "anim.count.ball",
+        "count": 96,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 97,
+      "script": "Latn",
+      "text": "97",
+      "name": {
+        "speechId": "num.en.97",
+        "text": "Ninety-seven.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 97,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 97,
+      "script": "Deva",
+      "text": "९७",
+      "name": {
+        "speechId": "num.hi.97",
+        "text": "सत्तानवे।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 97,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 98,
+      "script": "Latn",
+      "text": "98",
+      "name": {
+        "speechId": "num.en.98",
+        "text": "Ninety-eight.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 98,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 98,
+      "script": "Deva",
+      "text": "९८",
+      "name": {
+        "speechId": "num.hi.98",
+        "text": "अट्ठानवे।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.balloon",
+        "animationId": "anim.count.balloon",
+        "count": 98,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 99,
+      "script": "Latn",
+      "text": "99",
+      "name": {
+        "speechId": "num.en.99",
+        "text": "Ninety-nine.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 99,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 99,
+      "script": "Deva",
+      "text": "९९",
+      "name": {
+        "speechId": "num.hi.99",
+        "text": "निन्यानवे।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.fish",
+        "animationId": "anim.count.fish",
+        "count": 99,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 100,
+      "script": "Latn",
+      "text": "100",
+      "name": {
+        "speechId": "num.en.100",
+        "text": "One hundred.",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 100,
+        "groupSize": 10
+      }
+    },
+    {
+      "value": 100,
+      "script": "Deva",
+      "text": "१००",
+      "name": {
+        "speechId": "num.hi.100",
+        "text": "एक सौ।",
+        "ttsAllowed": true
+      },
+      "counting": {
+        "objectId": "obj.star",
+        "animationId": "anim.count.star",
+        "count": 100,
+        "groupSize": 10
+      }
+    }
+  ],
+  "phrases": [
+    {
+      "speechId": "num.en.out-of-range",
+      "text": "Let's write numbers from zero to one hundred.",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "num.hi.out-of-range",
+      "text": "चलो, शून्य से सौ तक की संख्याएँ लिखते हैं।",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "num.en.mixed",
+      "text": "Let's write all the digits the same way. Try again!",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "num.hi.mixed",
+      "text": "चलो, सारे अंक एक ही तरह से लिखते हैं। फिर से कोशिश करो!",
+      "ttsAllowed": true
+    }
+  ],
+  "assets": []
+}
