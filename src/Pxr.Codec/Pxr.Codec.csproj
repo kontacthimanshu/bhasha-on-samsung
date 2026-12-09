@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(CoreTargetFrameworks)</TargetFrameworks>
+    <RootNamespace>Pxr.Codec</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Pxr.Core/Pxr.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PXR Air Learning — TV manifest WITH the direct TV camera path (T052, EnableDirectCamera=true).
+  The camera privilege on Samsung TVs is expected to require a partner-level certificate
+  (research.md R2); installation with a public certificate may be refused. Verified at Gate A (V1).
+  Still no microphone or recorder privilege (FR-090).
+  api-version is the minimum TIZEN PLATFORM version, not the TizenFX API level. The TFM tizen80 = TizenFX API8 =
+  platform 6.5, so the manifest says 6.5: it installs on Tizen 6.5+ TVs (2022 and newer, incl. 2023 Tizen 7.0).
+-->
+<manifest package="org.pxrair.airlearning" version="1.0.0" api-version="6.5" xmlns="http://tizen.org/ns/packages">
+  <profile name="tv" />
+  <ui-application appid="org.pxrair.airlearning" exec="AirLearning.Tv.dll" multiple="false" nodisplay="false"
+                  taskmanage="true" type="dotnet-nui" launch_mode="single">
+    <label>PXR Air Learning</label>
+    <icon>AirLearning.png</icon>
+    <metadata key="http://tizen.org/metadata/prefer_dotnet_aot" value="true" />
+  </ui-application>
+  <privileges>
+    <privilege>http://tizen.org/privilege/internet</privilege>
+    <privilege>http://tizen.org/privilege/network.get</privilege>
+    <privilege>http://tizen.org/privilege/camera</privilege>
+    <privilege>http://developer.samsung.com/privilege/camera</privilege>
+  </privileges>
+</manifest>

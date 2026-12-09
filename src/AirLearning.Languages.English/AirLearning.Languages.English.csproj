@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(CoreTargetFrameworks)</TargetFrameworks>
+    <RootNamespace>AirLearning.Languages.English</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AirLearning.Recognition/AirLearning.Recognition.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Templates/latn-templates.json" LogicalName="latn-templates.json" />
+  </ItemGroup>
+</Project>

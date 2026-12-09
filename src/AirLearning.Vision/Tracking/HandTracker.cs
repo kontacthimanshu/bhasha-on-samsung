@@ -1,0 +1,183 @@
+using AirLearning.Capture.Contracts;
+using AirLearning.Core.Primitives;
+using AirLearning.Vision.Contracts;
+using AirLearning.Vision.Preprocessing;
+
+namespace AirLearning.Vision.Tracking;
+
+public sealed record HandTrackerOptions
+{
+    public double PalmScoreThreshold { get; init; } = 0.5;
+    public double PresenceThreshold { get; init; } = 0.6;
+    public int MaxHands { get; init; } = 2;
+    /// <summary>Run palm detection at least every N frames to find new hands (while below MaxHands).</summary>
+    public int RedetectInterval { get; init; } = 10;
+    /// <summary>True when frames are NOT mirrored: MediaPipe handedness assumes a mirrored (selfie) image.</summary>
+    public bool FramesAreUnmirrored { get; init; } = true;
+}
+
+/// <summary>
+/// Two-stage hand tracker (T074), the MediaPipe Hands architecture:
+/// - palm detection on the letterboxed full frame, used on start, on loss, and periodically to find new hands;
+/// - landmark regression on a rotated ROI carried from frame to frame.
+///
+/// Track ids are session-local and never a biometric identity. Low presence drops the hand: no
+/// observation is fabricated. Landmarks are returned in NormalizedTracking space (un-mirrored).
+/// </summary>
+public sealed class HandTracker : IHandTracker
+{
+    public const int LandmarkInputSize = 224;
+    private static readonly int[] RoiLandmarks = { 0, 1, 2, 3, 5, 6, 9, 10, 13, 14, 17, 18 };
+
+    private readonly IInferenceModel _palm;
+    private readonly IInferenceModel _landmark;
+    private readonly HandTrackerOptions _options;
+    private readonly float[] _palmInput = new float[PalmDecoder.InputSize * PalmDecoder.InputSize * 3];
+    private readonly float[] _palmBoxes = new float[PalmDecoder.AnchorCount * PalmDecoder.Regressors];
+    private readonly float[] _palmScores = new float[PalmDecoder.AnchorCount];
+    private readonly float[] _lmInput = new float[LandmarkInputSize * LandmarkInputSize * 3];
+    private readonly float[] _lmOut = new float[63];
+    private readonly float[] _lmPresence = new float[1];
+    private readonly float[] _lmHandedness = new float[1];
+    private readonly float[] _lmWorld = new float[63];
+    private readonly List<(int TrackId, Roi Roi)> _tracks = new();
+    private int _nextTrackId = 1;
+    private long _frames;
+
+    private readonly record struct Roi(Point2 Center, double Size, double Rotation);
+
+    public HandTracker(IInferenceModel palm, IInferenceModel landmark, HandTrackerOptions? options = null)
+    {
+        _palm = palm;
+        _landmark = landmark;
+        _options = options ?? new HandTrackerOptions();
+        _palmIn = new[] { new TensorInput(palm.Descriptor.Inputs[0].Name, _palmInput) };
+        _palmOut = new[]
+        {
+            new TensorOutput(palm.Descriptor.Outputs[0].Name, _palmBoxes),
+            new TensorOutput(palm.Descriptor.Outputs[1].Name, _palmScores),
+        };
+        _lmIn = new[] { new TensorInput(landmark.Descriptor.Inputs[0].Name, _lmInput) };
+        var buffers = new[] { _lmOut, _lmPresence, _lmHandedness, _lmWorld };
+        _lmOuts = landmark.Descriptor.Outputs.Select((o, i) => new TensorOutput(o.Name, buffers[Math.Min(i, buffers.Length - 1)])).ToArray();
+    }
+
+    private readonly TensorInput[] _palmIn;
+    private readonly TensorOutput[] _palmOut;
+    private readonly TensorInput[] _lmIn;
+    private readonly TensorOutput[] _lmOuts;
+
+    public int PalmRuns { get; private set; }
+    public int LandmarkRuns { get; private set; }
+
+    public void Reset() => _tracks.Clear();
+
+    public HandTrackingResult Process(CapturedFrame frame)
+    {
+        var px = frame.Pixels;
+        _frames++;
+        if (_tracks.Count < _options.MaxHands && (_tracks.Count == 0 || _frames % _options.RedetectInterval == 0))
+            DetectPalms(frame);
+
+        var hands = new List<HandObservation>(_tracks.Count);
+        for (var i = _tracks.Count - 1; i >= 0; i--)
+        {
+            var (id, roi) = _tracks[i];
+            var obs = RunLandmarks(frame, roi, id);
+            if (obs is null) { _tracks.RemoveAt(i); continue; }
+            _tracks[i] = (id, RoiFromLandmarks(obs.Value.FramePoints));
+            hands.Add(obs.Value.Observation);
+        }
+        // Remove duplicate tracks that converged onto the same hand.
+        for (var i = 0; i < hands.Count; i++)
+            for (var j = hands.Count - 1; j > i; j--)
+                if (hands[i].Center.DistanceTo(hands[j].Center) < 0.5 * Math.Max(hands[i].Scale, hands[j].Scale))
+                {
+                    var drop = hands[j];
+                    _tracks.RemoveAll(t => t.TrackId == drop.TrackId);
+                    hands.RemoveAt(j);
+                }
+        hands.Reverse();
+        return new HandTrackingResult(frame.Sequence, frame.Timestamp, hands);
+    }
+
+    private void DetectPalms(CapturedFrame frame)
+    {
+        var px = frame.Pixels;
+        var map = Affine2D.LetterboxToFrame(px.Width, px.Height, PalmDecoder.InputSize);
+        FramePreprocessor.WarpToTensor(px, map, _palmInput, PalmDecoder.InputSize);
+        _palm.Run(_palmIn, _palmOut);
+        PalmRuns++;
+
+        foreach (var d in PalmDecoder.Decode(_palmBoxes, _palmScores, _options.PalmScoreThreshold, maxResults: _options.MaxHands))
+        {
+            Point2 ToFrame(Point2 n) => map.Apply(new Point2(n.X * PalmDecoder.InputSize, n.Y * PalmDecoder.InputSize));
+            var c = ToFrame(new Point2(d.Box.X + d.Box.Width / 2, d.Box.Y + d.Box.Height / 2));
+            var w = d.Box.Width * PalmDecoder.InputSize * map.A;
+            var h = d.Box.Height * PalmDecoder.InputSize * map.E;
+            var k0 = ToFrame(d.Keypoints[0]);
+            var k2 = ToFrame(d.Keypoints[2]);
+            var rotation = NormalizeAngle(Math.PI / 2 - Math.Atan2(-(k2.Y - k0.Y), k2.X - k0.X));
+            // MediaPipe palm → hand rect: shift_y = −0.5, scale 2.6, square long side.
+            var center = new Point2(c.X + 0.5 * h * Math.Sin(rotation), c.Y - 0.5 * h * Math.Cos(rotation));
+            var roi = new Roi(center, Math.Max(w, h) * 2.6, rotation);
+            if (_tracks.Any(t => t.Roi.Center.DistanceTo(roi.Center) < 0.5 * Math.Max(t.Roi.Size, roi.Size))) continue;
+            _tracks.Add((_nextTrackId++, roi));
+            if (_tracks.Count >= _options.MaxHands) break;
+        }
+    }
+
+    private (HandObservation Observation, Point2[] FramePoints)? RunLandmarks(CapturedFrame frame, Roi roi, int trackId)
+    {
+        var px = frame.Pixels;
+        var map = Affine2D.CropToFrame(roi.Center, roi.Size, roi.Rotation, LandmarkInputSize);
+        FramePreprocessor.WarpToTensor(px, map, _lmInput, LandmarkInputSize);
+        _landmark.Run(_lmIn, _lmOuts);
+        LandmarkRuns++;
+
+        var presence = _lmPresence[0];
+        if (presence < _options.PresenceThreshold) return null;
+
+        var framePts = new Point2[21];
+        var lms = new Point3[21];
+        for (var i = 0; i < 21; i++)
+        {
+            var f = map.Apply(new Point2(_lmOut[i * 3], _lmOut[i * 3 + 1]));
+            framePts[i] = f;
+            lms[i] = new Point3(f.X / px.Width, f.Y / px.Height, _lmOut[i * 3 + 2] / LandmarkInputSize);
+        }
+        double right = _lmHandedness[0];
+        if (_options.FramesAreUnmirrored) right = 1 - right;
+        var handed = right >= 0.5 ? Handedness.Right : Handedness.Left;
+        var obs = new HandObservation(frame.Sequence, frame.Timestamp, lms, handed, Math.Max(right, 1 - right), presence, trackId);
+        return (obs, framePts);
+    }
+
+    private static Roi RoiFromLandmarks(Point2[] pts)
+    {
+        var rotation = NormalizeAngle(Math.PI / 2 - Math.Atan2(-(pts[9].Y - pts[0].Y), pts[9].X - pts[0].X));
+        var cos = Math.Cos(-rotation);
+        var sin = Math.Sin(-rotation);
+        double minX = double.MaxValue, minY = double.MaxValue, maxX = double.MinValue, maxY = double.MinValue;
+        foreach (var i in RoiLandmarks)
+        {
+            var p = pts[i];
+            var rx = p.X * cos - p.Y * sin;
+            var ry = p.X * sin + p.Y * cos;
+            minX = Math.Min(minX, rx); maxX = Math.Max(maxX, rx); minY = Math.Min(minY, ry); maxY = Math.Max(maxY, ry);
+        }
+        var rcx = (minX + maxX) / 2;
+        var rcy = (minY + maxY) / 2;
+        var w = maxX - minX;
+        var h = maxY - minY;
+        // back to frame space
+        var c2 = Math.Cos(rotation);
+        var s2 = Math.Sin(rotation);
+        var center = new Point2(rcx * c2 - rcy * s2, rcx * s2 + rcy * c2);
+        // MediaPipe landmarks → ROI: shift_y = −0.1, scale 2.0, square long side.
+        center = new Point2(center.X + 0.1 * h * Math.Sin(rotation), center.Y - 0.1 * h * Math.Cos(rotation));
+        return new Roi(center, Math.Max(w, h) * 2.0, rotation);
+    }
+
+    private static double NormalizeAngle(double a) => a - 2 * Math.PI * Math.Floor((a + Math.PI) / (2 * Math.PI));
+}

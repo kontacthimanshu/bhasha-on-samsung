@@ -424,3 +424,16 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# ---- PXR Air Learning Engine (T012) ----
+bin/
+obj/
+*.tpk
+BenchmarkDotNet.Artifacts/
+# Tizen signing material: never commit certificates or profiles
+*.p12
+profiles.xml
+# Consented recordings that may not leave the dev machine
+tests/fixtures/recorded/private/
+# Companion runtime state (TLS key, pairing secrets)
+companion-config/

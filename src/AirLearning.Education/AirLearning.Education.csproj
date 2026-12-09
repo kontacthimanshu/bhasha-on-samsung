@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(CoreTargetFrameworks)</TargetFrameworks>
+    <RootNamespace>AirLearning.Education</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AirLearning.Recognition/AirLearning.Recognition.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="JsonSchema.Net" />
+    <!-- Linked, not copied: the contract stays the single source of truth (T141). -->
+    <EmbeddedResource Include="../../specs/001-pxr-air-learning/contracts/content-package.schema.json" LogicalName="content-package.schema.json" Link="Content/content-package.schema.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Text.Json" Condition="'$(TargetFramework)' == 'netstandard2.1'" />
+  </ItemGroup>
+</Project>

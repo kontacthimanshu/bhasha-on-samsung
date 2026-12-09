@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bhasha.local/schemas/content-package/1.0.0",
+  "title": "PXR Air Learning Engine — Educational Content Package",
+  "description": "Versioned, reviewed educational content for one language (or the shared numbers package). Validated before activation (FR-073–FR-077). Additional rules not expressible in JSON Schema are enforced by AirLearning.ContentValidator: every recognizable symbol has >=1 reviewed association with audio; counting animations have count == numericValue; asset sha256 matches; all symbolIds exist in the referenced script pack; a package is activatable only when review.status == 'approved' (drafts are reported as Valid-but-not-activatable).",
+  "type": "object",
+  "required": [
+    "packageId",
+    "version",
+    "languageId",
+    "scripts",
+    "review",
+    "symbols",
+    "assets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "packageId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$",
+      "examples": [
+        "bhasha.content.hi"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "languageId": {
+      "type": "string",
+      "description": "BCP 47, e.g. en, hi; 'mul' for the shared numbers package"
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scripts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][a-z]{3}$"
+      },
+      "description": "ISO 15924 codes, e.g. Latn, Deva"
+    },
+    "review": {
+      "type": "object",
+      "description": "Review state (constitution §4.7, FR-076). Only status 'approved' packages may be activated; drafts validate structurally but are never activated.",
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "approved"
+          ]
+        },
+        "educationalReviewer": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Reviewer role/identifier (no child data)"
+        },
+        "languageReviewer": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Native-speaker reviewer role/identifier"
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "status",
+          "educationalReviewer",
+          "languageReviewer",
+          "reviewedAt"
+        ]
+      }
+    },
+    "symbols": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/symbolContent"
+      }
+    },
+    "numbers": {
+      "type": "array",
+      "description": "Required in the numbers package: exactly one entry per value 0..100 per script (validator-enforced).",
+      "items": {
+        "$ref": "#/$defs/numberContent"
+      }
+    },
+    "phrases": {
+      "type": "array",
+      "description": "Encouragement, instructions, retry prompts (non-shaming; reviewed).",
+      "items": {
+        "$ref": "#/$defs/speech"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    }
+  },
+  "$defs": {
+    "symbolContent": {
+      "type": "object",
+      "required": [
+        "symbolId",
+        "unicode",
+        "name",
+        "associations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "symbolId": {
+          "type": "string",
+          "examples": [
+            "latn.A",
+            "latn.a",
+            "deva.a",
+            "deva.ka+aa"
+          ]
+        },
+        "unicode": {
+          "type": "string",
+          "minLength": 1,
+          "description": "May contain multiple code points (FR-047)"
+        },
+        "name": {
+          "$ref": "#/$defs/speech"
+        },
+        "sound": {
+          "$ref": "#/$defs/speech",
+          "description": "Introductory phonetic sound; distinct from name (FR-053)"
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "strokeDemo": {
+          "type": "string",
+          "description": "animationId of a stroke-order demonstration"
+        },
+        "associations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/association"
+          }
+        }
+      }
+    },
+    "numberContent": {
+      "type": "object",
+      "required": [
+        "value",
+        "script",
+        "text",
+        "name",
+        "counting"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "script": {
+          "enum": [
+            "Latn",
+            "Deva"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "description": "e.g. '15' or '१५'"
+        },
+        "name": {
+          "$ref": "#/$defs/speech"
+        },
+        "counting": {
+          "type": "object",
+          "required": [
+            "objectId",
+            "animationId",
+            "count"
+          ],
+          "properties": {
+            "objectId": {
+              "type": "string"
+            },
+            "animationId": {
+              "type": "string"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Must equal value (validator-enforced, FR-063)"
+            },
+            "groupSize": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "e.g. 10 for place-value grouping; groups must sum to count"
+            },
+            "zeroExplanation": {
+              "$ref": "#/$defs/speech"
+            }
+          }
+        }
+      }
+    },
+    "association": {
+      "type": "object",
+      "required": [
+        "associationId",
+        "word",
+        "phrase",
+        "objectId",
+        "animationId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "associationId": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "word": {
+          "type": "string",
+          "examples": [
+            "Apple",
+            "अनार"
+          ]
+        },
+        "phrase": {
+          "$ref": "#/$defs/speech",
+          "description": "e.g. 'A for Apple', 'अ से अनार।'"
+        },
+        "objectId": {
+          "type": "string"
+        },
+        "animationId": {
+          "type": "string"
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      }
+    },
+    "speech": {
+      "type": "object",
+      "required": [
+        "speechId",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "speechId": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "audio": {
+          "type": "string",
+          "description": "assetId of validated recorded audio (primary, offline)"
+        },
+        "ttsAllowed": {
+          "type": "boolean",
+          "default": false
+        },
+        "validatedBy": {
+          "type": "string"
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "assetId",
+        "path",
+        "sha256",
+        "kind",
+        "license",
+        "owner"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "assetId": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string",
+          "description": "Relative to package root"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "kind": {
+          "enum": [
+            "audio",
+            "image",
+            "vector",
+            "lottie",
+            "video",
+            "font"
+          ]
+        },
+        "license": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "redistributable": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    }
+  }
+}

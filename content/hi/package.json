@@ -1,0 +1,1683 @@
+{
+  "packageId": "bhasha.content.hi",
+  "version": "0.1.0",
+  "languageId": "hi",
+  "locales": [
+    "hi-IN"
+  ],
+  "scripts": [
+    "Deva"
+  ],
+  "review": {
+    "status": "draft",
+    "notes": "Generated draft (scripts/gen_hi_content.py). Needs approval by a Hindi early-years educator and a native speaker (DEP-003). Items marked 'review:' in docs/hindi-inventory.md need a decision. Consonant+matra combinations (e.g. कि) reuse the consonant association plus the matra explanation."
+  },
+  "symbols": [
+    {
+      "symbolId": "deva.a",
+      "unicode": "अ",
+      "name": {
+        "speechId": "hi.a.name",
+        "text": "अ",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "hi.a.pomegranate",
+          "locale": "hi-IN",
+          "word": "अनार",
+          "phrase": {
+            "speechId": "hi.a.pomegranate.phrase",
+            "text": "अ से अनार।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.pomegranate",
+          "animationId": "anim.pomegranate",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.a"
+    },
+    {
+      "symbolId": "deva.aa",
+      "unicode": "आ",
+      "name": {
+        "speechId": "hi.aa.name",
+        "text": "आ",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "hi.aa.mango",
+          "locale": "hi-IN",
+          "word": "आम",
+          "phrase": {
+            "speechId": "hi.aa.mango.phrase",
+            "text": "आ से आम।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.mango",
+          "animationId": "anim.mango",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.aa"
+    },
+    {
+      "symbolId": "deva.i",
+      "unicode": "इ",
+      "name": {
+        "speechId": "hi.i.name",
+        "text": "इ",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "hi.i.tamarind",
+          "locale": "hi-IN",
+          "word": "इमली",
+          "phrase": {
+            "speechId": "hi.i.tamarind.phrase",
+            "text": "इ से इमली।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.tamarind",
+          "animationId": "anim.tamarind",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.i"
+    },
+    {
+      "symbolId": "deva.ii",
+      "unicode": "ई",
+      "name": {
+        "speechId": "hi.ii.name",
+        "text": "ई",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "hi.ii.sugarcane",
+          "locale": "hi-IN",
+          "word": "ईख",
+          "phrase": {
+            "speechId": "hi.ii.sugarcane.phrase",
+            "text": "ई से ईख।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.sugarcane",
+          "animationId": "anim.sugarcane",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ii"
+    },
+    {
+      "symbolId": "deva.u",
+      "unicode": "उ",
+      "name": {
+        "speechId": "hi.u.name",
+        "text": "उ",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "hi.u.owl",
+          "locale": "hi-IN",
+          "word": "उल्लू",
+          "phrase": {
+            "speechId": "hi.u.owl.phrase",
+            "text": "उ से उल्लू।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.owl",
+          "animationId": "anim.owl",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.u"
+    },
+    {
+      "symbolId": "deva.uu",
+      "unicode": "ऊ",
+      "name": {
+        "speechId": "hi.uu.name",
+        "text": "ऊ",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "hi.uu.wool",
+          "locale": "hi-IN",
+          "word": "ऊन",
+          "phrase": {
+            "speechId": "hi.uu.wool.phrase",
+            "text": "ऊ से ऊन।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.wool",
+          "animationId": "anim.wool",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.uu"
+    },
+    {
+      "symbolId": "deva.ri",
+      "unicode": "ऋ",
+      "name": {
+        "speechId": "hi.ri.name",
+        "text": "ऋ",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "hi.ri.sage",
+          "locale": "hi-IN",
+          "word": "ऋषि",
+          "phrase": {
+            "speechId": "hi.ri.sage.phrase",
+            "text": "ऋ से ऋषि।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.sage",
+          "animationId": "anim.sage",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ri"
+    },
+    {
+      "symbolId": "deva.e",
+      "unicode": "ए",
+      "name": {
+        "speechId": "hi.e.name",
+        "text": "ए",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "hi.e.heel",
+          "locale": "hi-IN",
+          "word": "एड़ी",
+          "phrase": {
+            "speechId": "hi.e.heel.phrase",
+            "text": "ए से एड़ी।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.heel",
+          "animationId": "anim.heel",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.e"
+    },
+    {
+      "symbolId": "deva.ai",
+      "unicode": "ऐ",
+      "name": {
+        "speechId": "hi.ai.name",
+        "text": "ऐ",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "hi.ai.spectacles",
+          "locale": "hi-IN",
+          "word": "ऐनक",
+          "phrase": {
+            "speechId": "hi.ai.spectacles.phrase",
+            "text": "ऐ से ऐनक।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.spectacles",
+          "animationId": "anim.spectacles",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ai"
+    },
+    {
+      "symbolId": "deva.o",
+      "unicode": "ओ",
+      "name": {
+        "speechId": "hi.o.name",
+        "text": "ओ",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "hi.o.mortar",
+          "locale": "hi-IN",
+          "word": "ओखली",
+          "phrase": {
+            "speechId": "hi.o.mortar.phrase",
+            "text": "ओ से ओखली।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.mortar",
+          "animationId": "anim.mortar",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.o"
+    },
+    {
+      "symbolId": "deva.au",
+      "unicode": "औ",
+      "name": {
+        "speechId": "hi.au.name",
+        "text": "औ",
+        "ttsAllowed": true
+      },
+      "difficulty": 1,
+      "associations": [
+        {
+          "associationId": "hi.au.tools",
+          "locale": "hi-IN",
+          "word": "औज़ार",
+          "phrase": {
+            "speechId": "hi.au.tools.phrase",
+            "text": "औ से औज़ार।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.tools",
+          "animationId": "anim.tools",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.au"
+    },
+    {
+      "symbolId": "deva.ka",
+      "unicode": "क",
+      "name": {
+        "speechId": "hi.ka.name",
+        "text": "क",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.ka.pigeon",
+          "locale": "hi-IN",
+          "word": "कबूतर",
+          "phrase": {
+            "speechId": "hi.ka.pigeon.phrase",
+            "text": "क से कबूतर।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.pigeon",
+          "animationId": "anim.pigeon",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ka"
+    },
+    {
+      "symbolId": "deva.kha",
+      "unicode": "ख",
+      "name": {
+        "speechId": "hi.kha.name",
+        "text": "ख",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.kha.rabbit",
+          "locale": "hi-IN",
+          "word": "खरगोश",
+          "phrase": {
+            "speechId": "hi.kha.rabbit.phrase",
+            "text": "ख से खरगोश।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.rabbit",
+          "animationId": "anim.rabbit",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.kha"
+    },
+    {
+      "symbolId": "deva.ga",
+      "unicode": "ग",
+      "name": {
+        "speechId": "hi.ga.name",
+        "text": "ग",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.ga.flowerpot",
+          "locale": "hi-IN",
+          "word": "गमला",
+          "phrase": {
+            "speechId": "hi.ga.flowerpot.phrase",
+            "text": "ग से गमला।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.flowerpot",
+          "animationId": "anim.flowerpot",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ga"
+    },
+    {
+      "symbolId": "deva.gha",
+      "unicode": "घ",
+      "name": {
+        "speechId": "hi.gha.name",
+        "text": "घ",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.gha.clock",
+          "locale": "hi-IN",
+          "word": "घड़ी",
+          "phrase": {
+            "speechId": "hi.gha.clock.phrase",
+            "text": "घ से घड़ी।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.clock",
+          "animationId": "anim.clock",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.gha"
+    },
+    {
+      "symbolId": "deva.nga",
+      "unicode": "ङ",
+      "name": {
+        "speechId": "hi.nga.name",
+        "text": "ङ",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.nga.colours",
+          "locale": "hi-IN",
+          "word": "रङ्ग",
+          "phrase": {
+            "speechId": "hi.nga.colours.phrase",
+            "text": "ङ — जैसे रङ्ग में।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.colours",
+          "animationId": "anim.colours",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.nga"
+    },
+    {
+      "symbolId": "deva.ca",
+      "unicode": "च",
+      "name": {
+        "speechId": "hi.ca.name",
+        "text": "च",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.ca.spoon",
+          "locale": "hi-IN",
+          "word": "चम्मच",
+          "phrase": {
+            "speechId": "hi.ca.spoon.phrase",
+            "text": "च से चम्मच।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.spoon",
+          "animationId": "anim.spoon",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ca"
+    },
+    {
+      "symbolId": "deva.cha",
+      "unicode": "छ",
+      "name": {
+        "speechId": "hi.cha.name",
+        "text": "छ",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.cha.umbrella",
+          "locale": "hi-IN",
+          "word": "छतरी",
+          "phrase": {
+            "speechId": "hi.cha.umbrella.phrase",
+            "text": "छ से छतरी।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.umbrella",
+          "animationId": "anim.umbrella",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.cha"
+    },
+    {
+      "symbolId": "deva.ja",
+      "unicode": "ज",
+      "name": {
+        "speechId": "hi.ja.name",
+        "text": "ज",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.ja.ship",
+          "locale": "hi-IN",
+          "word": "जहाज़",
+          "phrase": {
+            "speechId": "hi.ja.ship.phrase",
+            "text": "ज से जहाज़।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.ship",
+          "animationId": "anim.ship",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ja"
+    },
+    {
+      "symbolId": "deva.jha",
+      "unicode": "झ",
+      "name": {
+        "speechId": "hi.jha.name",
+        "text": "झ",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.jha.flag",
+          "locale": "hi-IN",
+          "word": "झंडा",
+          "phrase": {
+            "speechId": "hi.jha.flag.phrase",
+            "text": "झ से झंडा।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.flag",
+          "animationId": "anim.flag",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.jha"
+    },
+    {
+      "symbolId": "deva.nya",
+      "unicode": "ञ",
+      "name": {
+        "speechId": "hi.nya.name",
+        "text": "ञ",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.nya.playful",
+          "locale": "hi-IN",
+          "word": "चञ्चल",
+          "phrase": {
+            "speechId": "hi.nya.playful.phrase",
+            "text": "ञ — जैसे चञ्चल में।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.playful",
+          "animationId": "anim.playful",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.nya"
+    },
+    {
+      "symbolId": "deva.tta",
+      "unicode": "ट",
+      "name": {
+        "speechId": "hi.tta.name",
+        "text": "ट",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.tta.tomato",
+          "locale": "hi-IN",
+          "word": "टमाटर",
+          "phrase": {
+            "speechId": "hi.tta.tomato.phrase",
+            "text": "ट से टमाटर।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.tomato",
+          "animationId": "anim.tomato",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.tta"
+    },
+    {
+      "symbolId": "deva.ttha",
+      "unicode": "ठ",
+      "name": {
+        "speechId": "hi.ttha.name",
+        "text": "ठ",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.ttha.metalsmith",
+          "locale": "hi-IN",
+          "word": "ठठेरा",
+          "phrase": {
+            "speechId": "hi.ttha.metalsmith.phrase",
+            "text": "ठ से ठठेरा।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.metalsmith",
+          "animationId": "anim.metalsmith",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ttha"
+    },
+    {
+      "symbolId": "deva.dda",
+      "unicode": "ड",
+      "name": {
+        "speechId": "hi.dda.name",
+        "text": "ड",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.dda.damru-drum",
+          "locale": "hi-IN",
+          "word": "डमरू",
+          "phrase": {
+            "speechId": "hi.dda.damru-drum.phrase",
+            "text": "ड से डमरू।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.damru-drum",
+          "animationId": "anim.damru-drum",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.dda"
+    },
+    {
+      "symbolId": "deva.ddha",
+      "unicode": "ढ",
+      "name": {
+        "speechId": "hi.ddha.name",
+        "text": "ढ",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.ddha.lid",
+          "locale": "hi-IN",
+          "word": "ढक्कन",
+          "phrase": {
+            "speechId": "hi.ddha.lid.phrase",
+            "text": "ढ से ढक्कन।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.lid",
+          "animationId": "anim.lid",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ddha"
+    },
+    {
+      "symbolId": "deva.nna",
+      "unicode": "ण",
+      "name": {
+        "speechId": "hi.nna.name",
+        "text": "ण",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.nna.arrow",
+          "locale": "hi-IN",
+          "word": "बाण",
+          "phrase": {
+            "speechId": "hi.nna.arrow.phrase",
+            "text": "ण — जैसे बाण में।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.arrow",
+          "animationId": "anim.arrow",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.nna"
+    },
+    {
+      "symbolId": "deva.ta",
+      "unicode": "त",
+      "name": {
+        "speechId": "hi.ta.name",
+        "text": "त",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.ta.watermelon",
+          "locale": "hi-IN",
+          "word": "तरबूज़",
+          "phrase": {
+            "speechId": "hi.ta.watermelon.phrase",
+            "text": "त से तरबूज़।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.watermelon",
+          "animationId": "anim.watermelon",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ta"
+    },
+    {
+      "symbolId": "deva.tha",
+      "unicode": "थ",
+      "name": {
+        "speechId": "hi.tha.name",
+        "text": "थ",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.tha.flask",
+          "locale": "hi-IN",
+          "word": "थरमस",
+          "phrase": {
+            "speechId": "hi.tha.flask.phrase",
+            "text": "थ से थरमस।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.flask",
+          "animationId": "anim.flask",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.tha"
+    },
+    {
+      "symbolId": "deva.da",
+      "unicode": "द",
+      "name": {
+        "speechId": "hi.da.name",
+        "text": "द",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.da.inkpot",
+          "locale": "hi-IN",
+          "word": "दवात",
+          "phrase": {
+            "speechId": "hi.da.inkpot.phrase",
+            "text": "द से दवात।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.inkpot",
+          "animationId": "anim.inkpot",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.da"
+    },
+    {
+      "symbolId": "deva.dha",
+      "unicode": "ध",
+      "name": {
+        "speechId": "hi.dha.name",
+        "text": "ध",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.dha.bow",
+          "locale": "hi-IN",
+          "word": "धनुष",
+          "phrase": {
+            "speechId": "hi.dha.bow.phrase",
+            "text": "ध से धनुष।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.bow",
+          "animationId": "anim.bow",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.dha"
+    },
+    {
+      "symbolId": "deva.na",
+      "unicode": "न",
+      "name": {
+        "speechId": "hi.na.name",
+        "text": "न",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.na.tap",
+          "locale": "hi-IN",
+          "word": "नल",
+          "phrase": {
+            "speechId": "hi.na.tap.phrase",
+            "text": "न से नल।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.tap",
+          "animationId": "anim.tap",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.na"
+    },
+    {
+      "symbolId": "deva.pa",
+      "unicode": "प",
+      "name": {
+        "speechId": "hi.pa.name",
+        "text": "प",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.pa.kite",
+          "locale": "hi-IN",
+          "word": "पतंग",
+          "phrase": {
+            "speechId": "hi.pa.kite.phrase",
+            "text": "प से पतंग।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.kite",
+          "animationId": "anim.kite",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.pa"
+    },
+    {
+      "symbolId": "deva.pha",
+      "unicode": "फ",
+      "name": {
+        "speechId": "hi.pha.name",
+        "text": "फ",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.pha.fruit",
+          "locale": "hi-IN",
+          "word": "फल",
+          "phrase": {
+            "speechId": "hi.pha.fruit.phrase",
+            "text": "फ से फल।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.fruit",
+          "animationId": "anim.fruit",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.pha"
+    },
+    {
+      "symbolId": "deva.ba",
+      "unicode": "ब",
+      "name": {
+        "speechId": "hi.ba.name",
+        "text": "ब",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.ba.duck",
+          "locale": "hi-IN",
+          "word": "बतख",
+          "phrase": {
+            "speechId": "hi.ba.duck.phrase",
+            "text": "ब से बतख।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.duck",
+          "animationId": "anim.duck",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ba"
+    },
+    {
+      "symbolId": "deva.bha",
+      "unicode": "भ",
+      "name": {
+        "speechId": "hi.bha.name",
+        "text": "भ",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.bha.bear",
+          "locale": "hi-IN",
+          "word": "भालू",
+          "phrase": {
+            "speechId": "hi.bha.bear.phrase",
+            "text": "भ से भालू।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.bear",
+          "animationId": "anim.bear",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.bha"
+    },
+    {
+      "symbolId": "deva.ma",
+      "unicode": "म",
+      "name": {
+        "speechId": "hi.ma.name",
+        "text": "म",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.ma.fish",
+          "locale": "hi-IN",
+          "word": "मछली",
+          "phrase": {
+            "speechId": "hi.ma.fish.phrase",
+            "text": "म से मछली।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.fish",
+          "animationId": "anim.fish",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ma"
+    },
+    {
+      "symbolId": "deva.ya",
+      "unicode": "य",
+      "name": {
+        "speechId": "hi.ya.name",
+        "text": "य",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.ya.havan",
+          "locale": "hi-IN",
+          "word": "यज्ञ",
+          "phrase": {
+            "speechId": "hi.ya.havan.phrase",
+            "text": "य से यज्ञ।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.havan",
+          "animationId": "anim.havan",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ya"
+    },
+    {
+      "symbolId": "deva.ra",
+      "unicode": "र",
+      "name": {
+        "speechId": "hi.ra.name",
+        "text": "र",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.ra.chariot",
+          "locale": "hi-IN",
+          "word": "रथ",
+          "phrase": {
+            "speechId": "hi.ra.chariot.phrase",
+            "text": "र से रथ।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.chariot",
+          "animationId": "anim.chariot",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ra"
+    },
+    {
+      "symbolId": "deva.la",
+      "unicode": "ल",
+      "name": {
+        "speechId": "hi.la.name",
+        "text": "ल",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.la.laddoo",
+          "locale": "hi-IN",
+          "word": "लड्डू",
+          "phrase": {
+            "speechId": "hi.la.laddoo.phrase",
+            "text": "ल से लड्डू।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.laddoo",
+          "animationId": "anim.laddoo",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.la"
+    },
+    {
+      "symbolId": "deva.va",
+      "unicode": "व",
+      "name": {
+        "speechId": "hi.va.name",
+        "text": "व",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.va.forest",
+          "locale": "hi-IN",
+          "word": "वन",
+          "phrase": {
+            "speechId": "hi.va.forest.phrase",
+            "text": "व से वन।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.forest",
+          "animationId": "anim.forest",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.va"
+    },
+    {
+      "symbolId": "deva.sha",
+      "unicode": "श",
+      "name": {
+        "speechId": "hi.sha.name",
+        "text": "श",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.sha.lion",
+          "locale": "hi-IN",
+          "word": "शेर",
+          "phrase": {
+            "speechId": "hi.sha.lion.phrase",
+            "text": "श से शेर।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.lion",
+          "animationId": "anim.lion",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.sha"
+    },
+    {
+      "symbolId": "deva.ssa",
+      "unicode": "ष",
+      "name": {
+        "speechId": "hi.ssa.name",
+        "text": "ष",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.ssa.hexagon",
+          "locale": "hi-IN",
+          "word": "षट्कोण",
+          "phrase": {
+            "speechId": "hi.ssa.hexagon.phrase",
+            "text": "ष से षट्कोण।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.hexagon",
+          "animationId": "anim.hexagon",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ssa"
+    },
+    {
+      "symbolId": "deva.sa",
+      "unicode": "स",
+      "name": {
+        "speechId": "hi.sa.name",
+        "text": "स",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.sa.apple",
+          "locale": "hi-IN",
+          "word": "सेब",
+          "phrase": {
+            "speechId": "hi.sa.apple.phrase",
+            "text": "स से सेब।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.apple",
+          "animationId": "anim.apple",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.sa"
+    },
+    {
+      "symbolId": "deva.ha",
+      "unicode": "ह",
+      "name": {
+        "speechId": "hi.ha.name",
+        "text": "ह",
+        "ttsAllowed": true
+      },
+      "difficulty": 2,
+      "associations": [
+        {
+          "associationId": "hi.ha.elephant",
+          "locale": "hi-IN",
+          "word": "हाथी",
+          "phrase": {
+            "speechId": "hi.ha.elephant.phrase",
+            "text": "ह से हाथी।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.elephant",
+          "animationId": "anim.elephant",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ha"
+    },
+    {
+      "symbolId": "deva.ksha",
+      "unicode": "क्ष",
+      "name": {
+        "speechId": "hi.ksha.name",
+        "text": "क्ष",
+        "ttsAllowed": true
+      },
+      "difficulty": 4,
+      "associations": [
+        {
+          "associationId": "hi.ksha.warrior",
+          "locale": "hi-IN",
+          "word": "क्षत्रिय",
+          "phrase": {
+            "speechId": "hi.ksha.warrior.phrase",
+            "text": "क्ष से क्षत्रिय।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.warrior",
+          "animationId": "anim.warrior",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.ksha"
+    },
+    {
+      "symbolId": "deva.tra",
+      "unicode": "त्र",
+      "name": {
+        "speechId": "hi.tra.name",
+        "text": "त्र",
+        "ttsAllowed": true
+      },
+      "difficulty": 4,
+      "associations": [
+        {
+          "associationId": "hi.tra.trident",
+          "locale": "hi-IN",
+          "word": "त्रिशूल",
+          "phrase": {
+            "speechId": "hi.tra.trident.phrase",
+            "text": "त्र से त्रिशूल।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.trident",
+          "animationId": "anim.trident",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.tra"
+    },
+    {
+      "symbolId": "deva.jnya",
+      "unicode": "ज्ञ",
+      "name": {
+        "speechId": "hi.jnya.name",
+        "text": "ज्ञ",
+        "ttsAllowed": true
+      },
+      "difficulty": 4,
+      "associations": [
+        {
+          "associationId": "hi.jnya.wise-person",
+          "locale": "hi-IN",
+          "word": "ज्ञानी",
+          "phrase": {
+            "speechId": "hi.jnya.wise-person.phrase",
+            "text": "ज्ञ से ज्ञानी।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.wise-person",
+          "animationId": "anim.wise-person",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.jnya"
+    },
+    {
+      "symbolId": "deva.shra",
+      "unicode": "श्र",
+      "name": {
+        "speechId": "hi.shra.name",
+        "text": "श्र",
+        "ttsAllowed": true
+      },
+      "difficulty": 4,
+      "associations": [
+        {
+          "associationId": "hi.shra.worker",
+          "locale": "hi-IN",
+          "word": "श्रमिक",
+          "phrase": {
+            "speechId": "hi.shra.worker.phrase",
+            "text": "श्र से श्रमिक।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.worker",
+          "animationId": "anim.worker",
+          "difficulty": 1
+        }
+      ],
+      "strokeDemo": "demo.deva.shra"
+    },
+    {
+      "symbolId": "deva.m.aa",
+      "unicode": "ा",
+      "name": {
+        "speechId": "hi.m.aa.name",
+        "text": "आ की मात्रा",
+        "ttsAllowed": true
+      },
+      "difficulty": 3,
+      "associations": [
+        {
+          "associationId": "hi.m.aa.ka",
+          "locale": "hi-IN",
+          "word": "का",
+          "phrase": {
+            "speechId": "hi.m.aa.ka.phrase",
+            "text": "क + आ की मात्रा = का",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.matra-demo",
+          "animationId": "anim.matra-join",
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "symbolId": "deva.m.i",
+      "unicode": "ि",
+      "name": {
+        "speechId": "hi.m.i.name",
+        "text": "इ की मात्रा",
+        "ttsAllowed": true
+      },
+      "difficulty": 3,
+      "associations": [
+        {
+          "associationId": "hi.m.i.ka",
+          "locale": "hi-IN",
+          "word": "कि",
+          "phrase": {
+            "speechId": "hi.m.i.ka.phrase",
+            "text": "क + इ की मात्रा = कि",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.matra-demo",
+          "animationId": "anim.matra-join",
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "symbolId": "deva.m.ii",
+      "unicode": "ी",
+      "name": {
+        "speechId": "hi.m.ii.name",
+        "text": "ई की मात्रा",
+        "ttsAllowed": true
+      },
+      "difficulty": 3,
+      "associations": [
+        {
+          "associationId": "hi.m.ii.ka",
+          "locale": "hi-IN",
+          "word": "की",
+          "phrase": {
+            "speechId": "hi.m.ii.ka.phrase",
+            "text": "क + ई की मात्रा = की",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.matra-demo",
+          "animationId": "anim.matra-join",
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "symbolId": "deva.m.u",
+      "unicode": "ु",
+      "name": {
+        "speechId": "hi.m.u.name",
+        "text": "उ की मात्रा",
+        "ttsAllowed": true
+      },
+      "difficulty": 3,
+      "associations": [
+        {
+          "associationId": "hi.m.u.ka",
+          "locale": "hi-IN",
+          "word": "कु",
+          "phrase": {
+            "speechId": "hi.m.u.ka.phrase",
+            "text": "क + उ की मात्रा = कु",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.matra-demo",
+          "animationId": "anim.matra-join",
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "symbolId": "deva.m.uu",
+      "unicode": "ू",
+      "name": {
+        "speechId": "hi.m.uu.name",
+        "text": "ऊ की मात्रा",
+        "ttsAllowed": true
+      },
+      "difficulty": 3,
+      "associations": [
+        {
+          "associationId": "hi.m.uu.ka",
+          "locale": "hi-IN",
+          "word": "कू",
+          "phrase": {
+            "speechId": "hi.m.uu.ka.phrase",
+            "text": "क + ऊ की मात्रा = कू",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.matra-demo",
+          "animationId": "anim.matra-join",
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "symbolId": "deva.m.ri",
+      "unicode": "ृ",
+      "name": {
+        "speechId": "hi.m.ri.name",
+        "text": "ऋ की मात्रा",
+        "ttsAllowed": true
+      },
+      "difficulty": 3,
+      "associations": [
+        {
+          "associationId": "hi.m.ri.ka",
+          "locale": "hi-IN",
+          "word": "कृ",
+          "phrase": {
+            "speechId": "hi.m.ri.ka.phrase",
+            "text": "क + ऋ की मात्रा = कृ",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.matra-demo",
+          "animationId": "anim.matra-join",
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "symbolId": "deva.m.e",
+      "unicode": "े",
+      "name": {
+        "speechId": "hi.m.e.name",
+        "text": "ए की मात्रा",
+        "ttsAllowed": true
+      },
+      "difficulty": 3,
+      "associations": [
+        {
+          "associationId": "hi.m.e.ka",
+          "locale": "hi-IN",
+          "word": "के",
+          "phrase": {
+            "speechId": "hi.m.e.ka.phrase",
+            "text": "क + ए की मात्रा = के",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.matra-demo",
+          "animationId": "anim.matra-join",
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "symbolId": "deva.m.ai",
+      "unicode": "ै",
+      "name": {
+        "speechId": "hi.m.ai.name",
+        "text": "ऐ की मात्रा",
+        "ttsAllowed": true
+      },
+      "difficulty": 3,
+      "associations": [
+        {
+          "associationId": "hi.m.ai.ka",
+          "locale": "hi-IN",
+          "word": "कै",
+          "phrase": {
+            "speechId": "hi.m.ai.ka.phrase",
+            "text": "क + ऐ की मात्रा = कै",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.matra-demo",
+          "animationId": "anim.matra-join",
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "symbolId": "deva.m.o",
+      "unicode": "ो",
+      "name": {
+        "speechId": "hi.m.o.name",
+        "text": "ओ की मात्रा",
+        "ttsAllowed": true
+      },
+      "difficulty": 3,
+      "associations": [
+        {
+          "associationId": "hi.m.o.ka",
+          "locale": "hi-IN",
+          "word": "को",
+          "phrase": {
+            "speechId": "hi.m.o.ka.phrase",
+            "text": "क + ओ की मात्रा = को",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.matra-demo",
+          "animationId": "anim.matra-join",
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "symbolId": "deva.m.au",
+      "unicode": "ौ",
+      "name": {
+        "speechId": "hi.m.au.name",
+        "text": "औ की मात्रा",
+        "ttsAllowed": true
+      },
+      "difficulty": 3,
+      "associations": [
+        {
+          "associationId": "hi.m.au.ka",
+          "locale": "hi-IN",
+          "word": "कौ",
+          "phrase": {
+            "speechId": "hi.m.au.ka.phrase",
+            "text": "क + औ की मात्रा = कौ",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.matra-demo",
+          "animationId": "anim.matra-join",
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "symbolId": "deva.anusvara",
+      "unicode": "ं",
+      "name": {
+        "speechId": "hi.anusvara.name",
+        "text": "अनुस्वार",
+        "ttsAllowed": true
+      },
+      "difficulty": 4,
+      "associations": [
+        {
+          "associationId": "hi.anusvara.grapes",
+          "locale": "hi-IN",
+          "word": "अंगूर",
+          "phrase": {
+            "speechId": "hi.anusvara.grapes.phrase",
+            "text": "अनुस्वार — जैसे अंगूर में।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.grapes",
+          "animationId": "anim.grapes",
+          "difficulty": 4
+        }
+      ]
+    },
+    {
+      "symbolId": "deva.chandrabindu",
+      "unicode": "ँ",
+      "name": {
+        "speechId": "hi.chandrabindu.name",
+        "text": "चंद्रबिंदु",
+        "ttsAllowed": true
+      },
+      "difficulty": 4,
+      "associations": [
+        {
+          "associationId": "hi.chandrabindu.moon",
+          "locale": "hi-IN",
+          "word": "चाँद",
+          "phrase": {
+            "speechId": "hi.chandrabindu.moon.phrase",
+            "text": "चंद्रबिंदु — जैसे चाँद में।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.moon",
+          "animationId": "anim.moon",
+          "difficulty": 4
+        }
+      ]
+    },
+    {
+      "symbolId": "deva.visarga",
+      "unicode": "ः",
+      "name": {
+        "speechId": "hi.visarga.name",
+        "text": "विसर्ग",
+        "ttsAllowed": true
+      },
+      "difficulty": 4,
+      "associations": [
+        {
+          "associationId": "hi.visarga.sad-face",
+          "locale": "hi-IN",
+          "word": "दुःख",
+          "phrase": {
+            "speechId": "hi.visarga.sad-face.phrase",
+            "text": "विसर्ग — जैसे दुःख में।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.sad-face",
+          "animationId": "anim.sad-face",
+          "difficulty": 4
+        }
+      ]
+    },
+    {
+      "symbolId": "deva.virama",
+      "unicode": "्",
+      "name": {
+        "speechId": "hi.virama.name",
+        "text": "हलंत",
+        "ttsAllowed": true
+      },
+      "difficulty": 4,
+      "associations": [
+        {
+          "associationId": "hi.virama.warrior",
+          "locale": "hi-IN",
+          "word": "क्षत्रिय",
+          "phrase": {
+            "speechId": "hi.virama.warrior.phrase",
+            "text": "हलंत — जैसे क्षत्रिय में।",
+            "ttsAllowed": true
+          },
+          "objectId": "obj.warrior",
+          "animationId": "anim.warrior",
+          "difficulty": 4
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "speechId": "hi.try-again",
+      "text": "बहुत अच्छा प्रयास! चलो, एक बार फिर लिखते हैं।",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "hi.not-sure",
+      "text": "मुझे ठीक से समझ नहीं आया। क्या तुम इसे एक बार और लिखोगे?",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "hi.great",
+      "text": "शाबाश! बहुत सुंदर लिखा।",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "hi.out-of-range",
+      "text": "चलो, शून्य से सौ तक की संख्याएँ लिखते हैं।",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "hi.well-done",
+      "text": "वाह! तुमने खुद लिखा।",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "hi.keep-going",
+      "text": "तुम बहुत अच्छा कर रहे हो। लिखते रहो!",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "hi.almost",
+      "text": "बस थोड़ा सा! चलो, साथ में फिर से लिखते हैं।",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "hi.slow-down",
+      "text": "चलो, धीरे-धीरे, एक-एक रेखा लिखते हैं।",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "hi.bigger",
+      "text": "क्या तुम इसे थोड़ा बड़ा लिख सकते हो?",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "hi.finish-hint",
+      "text": "लिखने के बाद थोड़ा रुको, या 'हो गया' दबाओ।",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "hi.start-hint",
+      "text": "एक उँगली उठाओ और हवा में लिखो।",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "hi.hand-lost",
+      "text": "मुझे तुम्हारा हाथ नहीं दिख रहा। फिर से सामने आओ।",
+      "ttsAllowed": true
+    },
+    {
+      "speechId": "hi.break",
+      "text": "चलो, थोड़ा आराम करते हैं। आज बहुत अच्छा किया!",
+      "ttsAllowed": true
+    }
+  ],
+  "assets": []
+}

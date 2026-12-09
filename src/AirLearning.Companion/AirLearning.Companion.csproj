@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Companion service (T006): UVC / HDMI-UVC capture, PXR conversion, hand tracking, pairing, wss server. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>AirLearning.Companion</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Pxr.Core/Pxr.Core.csproj" />
+    <ProjectReference Include="../AirLearning.Core/AirLearning.Core.csproj" />
+    <ProjectReference Include="../AirLearning.Capture/AirLearning.Capture.csproj" />
+    <ProjectReference Include="../AirLearning.Vision/AirLearning.Vision.csproj" />
+    <ProjectReference Include="../AirLearning.Vision.Onnx/AirLearning.Vision.Onnx.csproj" />
+    <PackageReference Include="OpenCvSharp4" />
+    <PackageReference Include="OpenCvSharp4.runtime.win" Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
+    <PackageReference Include="OpenCvSharp4.runtime.linux-x64" Condition="$([MSBuild]::IsOSPlatform('Linux'))" />
+  </ItemGroup>
+  <!-- Verified tracking models (models.json carries sha256 + tensor specs). -->
+  <ItemGroup>
+    <None Include="../../models/models.json;../../models/*.onnx;../../models/LICENSE-Apache-2.0.txt" Link="models/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
