@@ -56,6 +56,9 @@ internal static class UvcDevices
             cap.Dispose();
             throw new CameraDisconnectedException($"Camera {index} could not be opened.");
         }
+        // Compressed frames: raw YUY2 at 1280x720 does not fit through USB 2 above ~10 fps, and at 10 fps a moving
+        // hand leaves the tracker's search area between frames. Cameras without MJPG ignore this request.
+        cap.Set(VideoCaptureProperties.FourCC, VideoWriter.FourCC('M', 'J', 'P', 'G'));
         cap.Set(VideoCaptureProperties.FrameWidth, request.Preferred.Width);
         cap.Set(VideoCaptureProperties.FrameHeight, request.Preferred.Height);
         cap.Set(VideoCaptureProperties.Fps, request.Preferred.Fps);

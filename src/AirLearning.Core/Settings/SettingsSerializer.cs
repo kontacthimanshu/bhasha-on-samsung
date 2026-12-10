@@ -28,12 +28,22 @@ public static class SettingsSerializer
         if (string.IsNullOrWhiteSpace(json)) return new ParentConfiguration();
         try
         {
-            return (JsonSerializer.Deserialize<ParentConfiguration>(json!, Options) ?? new ParentConfiguration()).Normalized();
+            var cfg = JsonSerializer.Deserialize<ParentConfiguration>(json!, Options) ?? new ParentConfiguration();
+            // Settings written before the finger-fold pen had Pinch only as the old default: move them to the new default once.
+            if (!HasProperty(json!, "penRevision") && cfg.PenMechanism == PenMechanism.Pinch)
+                cfg = cfg with { PenMechanism = PenMechanism.FingerFold };
+            return cfg.Normalized() with { PenRevision = ParentConfiguration.CurrentPenRevision };
         }
         catch (JsonException)
         {
             return new ParentConfiguration();
         }
+    }
+
+    private static bool HasProperty(string json, string name)
+    {
+        using var doc = JsonDocument.Parse(json);
+        return doc.RootElement.ValueKind == JsonValueKind.Object && doc.RootElement.TryGetProperty(name, out _);
     }
 
     /// <summary>Throws when any property name looks like secret material.</summary>

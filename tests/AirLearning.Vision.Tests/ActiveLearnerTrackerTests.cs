@@ -1,5 +1,6 @@
 using AirLearning.Core.Primitives;
 using AirLearning.TestKit.Fakes;
+using AirLearning.Vision.Contracts;
 using AirLearning.Vision.Tracking;
 using static AirLearning.TestKit.Fakes.SyntheticHands;
 
@@ -50,6 +51,30 @@ public class ActiveLearnerTrackerTests
         Assert.False(t.TryAutoSelect(Frame(4, 2_800_000, Hand(9, new Point2(0.3, 0.5)))));
         t.SelectByParent(Hand(9, new Point2(0.3, 0.5)));
         Assert.Equal(LearnerStatus.Locked, t.Process(Frame(5, 2_900_000, Hand(9, new Point2(0.3, 0.5)))).Status);
+    }
+
+    [Fact]
+    public void RelockSoleMatchingHand_ResumesAfterALongLoss_OnlyWhenItIsTheOnlyHand()
+    {
+        var t = new ActiveLearnerTracker(TimeSpan.FromSeconds(2)) { RelockSoleMatchingHand = true };
+        t.SelectByParent(Hand(1, new Point2(0.3, 0.5)));
+        Assert.Equal(LearnerStatus.Lost, t.Process(Frame(1, 100_000)).Status);
+        Assert.Equal(LearnerStatus.NeedsSelection, t.Process(Frame(2, 2_600_000)).Status);
+        // Two hands come into view: nothing is adopted, a parent must choose.
+        Assert.Null(t.Process(Frame(3, 2_700_000, Hand(8, new Point2(0.2, 0.5)), Hand(9, new Point2(0.8, 0.5)))).Hand);
+        // Only one hand, same side, far from where it was lost: writing continues with it.
+        var u = t.Process(Frame(4, 2_800_000, Hand(9, new Point2(0.8, 0.5))));
+        Assert.Equal(LearnerStatus.Locked, u.Status);
+        Assert.Equal(9, t.LockedTrackId);
+    }
+
+    [Fact]
+    public void RelockSoleMatchingHand_NeverAdoptsTheOtherHand()
+    {
+        var t = new ActiveLearnerTracker { RelockSoleMatchingHand = true };
+        t.SelectByParent(Hand(1, new Point2(0.3, 0.5)));
+        var other = Hand(5, new Point2(0.3, 0.5)) with { Handedness = Handedness.Left };
+        Assert.Null(t.Process(Frame(1, 100_000, other)).Hand);
     }
 
     [Fact]

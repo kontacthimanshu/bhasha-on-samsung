@@ -14,6 +14,8 @@ using AirLearning.Tv.Pipeline;
 using AirLearning.Tv.Ui;
 using AirLearning.Tv.Views;
 using AirLearning.Vision.Contracts;
+using AirLearning.Vision.Pen;
+using AirLearning.Vision.Pipeline;
 using AirLearning.Vision.Tracking;
 using AirLearning.Writing.StateMachine;
 using Tizen.NUI;
@@ -48,6 +50,15 @@ internal sealed class WritingScreen : Screen
     private readonly View _board = new View { BackgroundColor = new Color(0.97f, 0.96f, 0.92f, 1f) }.Rounded(24);
     private readonly RasterTrailView _trail = new();
     private readonly View _pen = new View { Size = new Size(40, 40) }.Rounded(20);
+    /// <summary>Finger-fold pen: the palm circle. Red dot (fingertip) inside it = pen lifted.</summary>
+    private readonly View _palm = new View { Size = new Size(100, 100) };
+    private static readonly Color PenRed = new(1f, 0.23f, 0.19f, 1f);
+    private const uint DefaultVideoInk = 0xFF3B30FF;
+    private uint _videoInk = DefaultVideoInk;
+    private bool _inkFixed;
+    private PenState _shownPen = PenState.Unknown;
+    private DateTime _lastDiag = DateTime.MinValue;
+    private int _diagFrames, _diagDown, _diagNoTip;
     private readonly TextLabel _learnerLabel;
     private readonly TextLabel _status;
     private readonly TextLabel _pausedBanner;
@@ -65,13 +76,17 @@ internal sealed class WritingScreen : Screen
         _surface = surface;
         BackgroundColor = AppServices.DirectCameraBuild ? Color.Transparent : Color.Black;
 
-        _controller = new WritingController(services.Config, learner, canvas, _trail, latency) { SameClock = surface.Feed?.SameClock ?? true };
+        var frame = surface.Feed?.FrameSize ?? (1280, 720);
+        var aspect = frame.Height > 0 ? frame.Width / (double)frame.Height : 16.0 / 9.0;
+        _controller = new WritingController(services.Config, learner, canvas, _trail, latency, aspect) { SameClock = surface.Feed?.SameClock ?? true };
         Add(_surface);
         Add(_dim);
         Add(_board);
         Add(_outline); // beneath the child's trail
         Add(_trail);
+        Add(_palm);
         Add(_pen);
+        _palm.Hide();
 
         _learnerLabel = Widgets.Label("", Theme.Small, wrap: false);
         _learnerLabel.Position = new Position(60, 40);
@@ -80,9 +95,9 @@ internal sealed class WritingScreen : Screen
         Add(_learnerLabel);
         Add(new CameraIndicator(services.Session) { Position = new Position(1500, 40) });
 
-        _status = Widgets.Label("Write in the air. Press OK or Play/Pause when you are done.", Theme.Body);
+        _status = Widgets.Label(StartHint(services.Config.PenMechanism), Theme.Body);
         _status.Position = new Position(60, 120);
-        _status.Size = new Size(1300, 70);
+        _status.Size = new Size(1300, 110);
         Add(_status);
 
         _pausedBanner = Widgets.Label("Paused. Press Yellow to continue.", Theme.Heading);
@@ -221,6 +236,7 @@ internal sealed class WritingScreen : Screen
     {
         if (_detached) return;
         _detached = true;
+        _surface.SetFramePainter(null);
         _services.Learning.Feedback.StepStarted -= OnFeedbackStep;
         _services.Learning.Feedback.SpeechUnavailable -= OnSpeechUnavailable;
         _services.Learning.Feedback.Stop();
@@ -229,8 +245,17 @@ internal sealed class WritingScreen : Screen
         _orchestrator.Dispose();
     }
 
+    private static string StartHint(PenMechanism pen) => pen == PenMechanism.FingerFold
+        ? "Point your finger up to write. Fold it down (red dot inside the yellow circle) to move without drawing. Press OK when the letter is finished."
+        : "Write in the air. Press OK or Play/Pause when you are done.";
+
     private static string Legend(PenMechanism pen) =>
-        (pen == PenMechanism.Remote ? "Hold OK: pen down  ·  Play/Pause: Done" : "OK or Play/Pause: Done") +
+        (pen switch
+        {
+            PenMechanism.Remote => "Hold OK: pen down  ·  Play/Pause: Done",
+            PenMechanism.FingerFold => "Finger up: write  ·  Finger folded (red in yellow): lift  ·  OK: Done",
+            _ => "OK or Play/Pause: Done",
+        }) +
         "  ·  Left: Undo  ·  Down: Clear  ·  Up: Replay  ·  Right: Modes  ·  Menu: Settings  ·  Back: Cancel  ·  Red: Preview  ·  Green: View  ·  Yellow: Pause  ·  Blue: Stop camera";
 
     private void OnFrame(HandTrackingResult frame)
@@ -245,14 +270,82 @@ internal sealed class WritingScreen : Screen
             LearnerStatus.NeedsSelection => "Please choose the learner again (Back)",
             _ => "No learner selected",
         };
+        UpdateInk();
+        var fold = _controller.Pipeline.Pen as FingerFoldPenSource;
+        if (fold is not null && f?.Learner.Hand is { } hand && f.Fingertip is not null)
+        {
+            // The yellow palm circle, drawn with the same mapping as the trail and the red dot.
+            var (centre, radiusY) = fold.PalmCircle(hand);
+            var c = _controller.DisplayMapping(centre);
+            var edge = _controller.DisplayMapping(new Point2(centre.X, centre.Y + radiusY));
+            var r = (float)Math.Max(20, Math.Abs(edge.Y - c.Y));
+            _palm.Size = new Size(2 * r, 2 * r);
+            _palm.Position = new Position((float)c.X - r, (float)c.Y - r);
+            _palm.Rounded(r);
+            var lifted = f.Fingertip.Pen.State != PenState.Down;
+            _palm.BackgroundColor = new Color(0.99f, 0.84f, 0.10f, lifted ? 0.75f : 0.35f);
+            _palm.Show();
+        }
+        else _palm.Hide();
         if (f?.Fingertip is { } tip)
         {
             var p = _controller.DisplayMapping(tip.Position);
-            _pen.Position = new Position((float)p.X - 20, (float)p.Y - 20);
-            _pen.BackgroundColor = tip.Pen.State == PenState.Down ? new Color(1f, 0.23f, 0.19f, 1f) : new Color(1f, 1f, 1f, 0.5f);
+            var down = tip.Pen.State == PenState.Down;
+            // Writing: big solid red dot. Lifted: small red dot, so the two states are easy to tell apart.
+            var size = fold is not null && !down ? 22f : 40f;
+            _pen.Size = new Size(size, size);
+            _pen.Position = new Position((float)p.X - size / 2, (float)p.Y - size / 2);
+            _pen.Rounded(size / 2);
+            _pen.BackgroundColor = fold is not null
+                ? (down ? PenRed : new Color(1f, 0.23f, 0.19f, 0.6f)) // always the red dot, as the instructions say
+                : (down ? PenRed : new Color(1f, 1f, 1f, 0.5f));
             _pen.Show();
+            // Tell the learner what the pen is doing, on changes only, without covering a result that is being shown.
+            if (fold is not null && tip.Pen.State != _shownPen && tip.Pen.State != PenState.Unknown &&
+                _controller.Machine.State is not (WritingState.WaitingForNextInteraction or WritingState.Paused))
+                _status.Text = down ? "Pen down: writing" : "Pen lifted: move to where the next line starts and point your finger up. Press OK when the letter is finished.";
+            _shownPen = tip.Pen.State;
         }
         else _pen.Hide();
+        LogDiagnostics(f, fold);
+    }
+
+    // DEBUG builds with a DevLogHost: one line a second, to see on the PC what the pen and the learner lock are doing.
+    private void LogDiagnostics(FingertipFrame? f, FingerFoldPenSource? fold)
+    {
+        _diagFrames++;
+        if (f?.Fingertip is null) _diagNoTip++;
+        else if (f.Fingertip.Pen.State == PenState.Down) _diagDown++;
+        if (DateTime.UtcNow - _lastDiag < TimeSpan.FromSeconds(1)) return;
+        var d = fold is not null && f?.Learner.Hand is { } h ? $"{fold.TipToPalm(h):0.00} (circle {fold.PalmRadius:0.00}, write above {fold.DownAbove:0.00})" : "-";
+        DevLog.Info($"Writing: {_diagFrames} frames, pen down {_diagDown}, no fingertip {_diagNoTip}, learner {f?.Learner.Status}, tip-to-palm {d}, " +
+                    $"state {_controller.Machine.State}, strokes {(_controller.Machine.HasStrokes ? "yes" : "no")}, ink #{_videoInk:X8}, into video {_paintingIntoVideo}");
+        _lastDiag = DateTime.UtcNow;
+        _diagFrames = _diagDown = _diagNoTip = 0;
+    }
+
+    private bool _paintingIntoVideo;
+
+    /// <summary>
+    /// On the video, the letter is painted into the camera picture itself (the scene's pixels are replaced by the ink).
+    /// On the board, or when the video is hidden or not decoded here, the separate trail layer shows it.
+    /// </summary>
+    private void UpdateInkTarget()
+    {
+        var intoVideo = _surface.CanPaintIntoVideo && _previewOn && _mode is not (PreviewMode.CanvasOnly or PreviewMode.Split);
+        _paintingIntoVideo = intoVideo;
+        _surface.SetFramePainter(intoVideo ? _trail.PaintInto : null);
+        if (intoVideo) _trail.Hide(); else _trail.Show();
+    }
+
+    /// <summary>Once the scene's colours are learned, the video trail uses the fixed ink that the scene never shows.</summary>
+    private void UpdateInk()
+    {
+        if (_inkFixed || _surface.Ink.Ink is not { } ink) return;
+        _inkFixed = true;
+        _videoInk = ink;
+        if (_mode is not (PreviewMode.CanvasOnly or PreviewMode.Split)) _trail.SetColor(_videoInk);
+        DevLog.Info($"Ink fixed from scene colours: #{ink:X8}");
     }
 
     private void OnState(WritingState s)
@@ -298,8 +391,9 @@ internal sealed class WritingScreen : Screen
         {
             _board.Hide();
             _controller.DisplayMapping = _surface.NormalizedToDisplay;
-            _trail.SetColor(0xFF3B30FF);
+            _trail.SetColor(_videoInk);
         }
+        UpdateInkTarget();
         // Points already drawn were mapped for the previous layout: start a fresh attempt view.
         _controller.Machine.ContextChanged(ContextChange.Mode);
         _status.Text = mode switch
@@ -321,6 +415,7 @@ internal sealed class WritingScreen : Screen
         _previewOn = !_previewOn;
         if (_previewOn) { _services.Session.ShowPreview(); if (_mode != PreviewMode.CanvasOnly) _surface.VideoVisible = true; }
         else { _services.Session.HidePreview(); _surface.VideoVisible = false; }
+        UpdateInkTarget();
         _status.Text = _previewOn ? "Preview on" : "Preview hidden: writing still works";
     }
 

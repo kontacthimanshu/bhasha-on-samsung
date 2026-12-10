@@ -84,7 +84,7 @@ public interface IHandTracker
 
 public enum PenState { Unknown, Up, Down }
 
-public enum PenSource { Pinch, Dwell, Remote }
+public enum PenSource { Pinch, Dwell, Remote, FingerFold }
 
 public readonly record struct PenSignal(PenState State, PenSource Source);
 

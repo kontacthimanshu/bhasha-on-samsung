@@ -301,16 +301,60 @@ internal sealed class TvSession : IAsyncDisposable
     }
 
     private Task ProcessAsync(ICameraSession capture, CancellationToken ct) =>
-        new Tracking.TrackingLoop(capture, _tracker, new StreamerSink(_streamer, _operator)).RunAsync(ct);
+        new Tracking.TrackingLoop(capture, _tracker, new StreamerSink(_streamer, _operator, _tracker as Vision.Tracking.HandTracker)).RunAsync(ct);
 
     private sealed class StreamerSink : Tracking.ITrackingSink
     {
         private readonly PreviewStreamer _s;
         private readonly IOperatorConsole _op;
-        public StreamerSink(PreviewStreamer s, IOperatorConsole op) { _s = s; _op = op; }
-        public void Observations(ObservationsMessage m) => _s.SendObservations(m);
-        public void Preview(long seq, long ts, Pxr.Core.PxrMatrix rgb) => _s.SendPreview(seq, ts, rgb);
-        public void Stats(StatsMessage m) => _s.SendControl(m with { Dropped = m.Dropped + _s.DroppedPreviews });
+        // Operator status every 5 s: whether the camera delivers a usable picture and whether hands are found in it.
+        private readonly System.Diagnostics.Stopwatch _window = System.Diagnostics.Stopwatch.StartNew();
+        private long _frames, _framesWithHands;
+        private int _maxHands;
+        private string _brightness = "-";
+
+        private readonly Vision.Tracking.HandTracker? _tracker;
+
+        public StreamerSink(PreviewStreamer s, IOperatorConsole op, Vision.Tracking.HandTracker? tracker = null) { _s = s; _op = op; _tracker = tracker; }
+
+        public void Observations(ObservationsMessage m)
+        {
+            _s.SendObservations(m);
+            _frames++;
+            if (m.Hands.Count > 0) _framesWithHands++;
+            _maxHands = Math.Max(_maxHands, m.Hands.Count);
+            if (_window.ElapsedMilliseconds < 5000) return;
+            _op.Info($"Tracking: {_frames * 1000 / Math.Max(1, _window.ElapsedMilliseconds)} fps, hand found in {_framesWithHands} of {_frames} frames (max {_maxHands} at once), {m.FrameWidth}x{m.FrameHeight}, mean brightness {_brightness}.");
+            if (_tracker is not null) _op.Info("  Detail: " + _tracker.TakeSummary());
+            _frames = _framesWithHands = 0;
+            _maxHands = 0;
+            _window.Restart();
+        }
+
+        public void Preview(long seq, long ts, Pxr.Core.PxrMatrix rgb)
+        {
+            if (_window.ElapsedMilliseconds > 4500 && !rgb.IsDisposed && rgb.BytesPerPixel >= 3) _brightness = MeanBrightness(rgb);
+            _s.SendPreview(seq, ts, rgb);
+        }
+
+        private static string MeanBrightness(Pxr.Core.PxrMatrix rgb)
+        {
+            long sum = 0, n = 0;
+            for (var y = 0; y < rgb.Height; y += 16)
+            {
+                var row = rgb.GetRow(y);
+                for (var x = 0; x + 2 < row.Length; x += 16 * rgb.BytesPerPixel) { sum += row[x] + row[x + 1] + row[x + 2]; n += 3; }
+            }
+            return n == 0 ? "-" : $"{sum / n}/255";
+        }
+        private int _statsCount;
+
+        public void Stats(StatsMessage m)
+        {
+            _s.SendControl(m with { Dropped = m.Dropped + _s.DroppedPreviews });
+            if (++_statsCount % 5 == 0)
+                _op.Info($"Timing: tracked {m.Fps:0.0} fps, camera frames dropped so far {m.Dropped}, frame age {m.LatencyMs.Capture:0} ms, hand tracking {m.LatencyMs.Track:0} ms, preview encode {m.LatencyMs.Pxr:0} ms.");
+        }
         public void Disconnected(string reason)
         {
             _op.Info("Camera disconnected.");

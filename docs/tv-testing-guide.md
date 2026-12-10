@@ -99,7 +99,7 @@ dotnet run --project src/AirLearning.Companion -c Release                     # 
 ## 8. Writing: remote keys
 | Action | How |
 |--------|-----|
-| Pen down / up | Pinch thumb and index finger (default). Alternatives in **Menu → Pen**: *Dwell* (hold still) or *Remote* (hold OK). |
+| Pen down / up | **Finger fold** (default): point the index finger up to write; fold it down so the red dot (fingertip) goes inside the yellow circle (palm) to lift the pen and move without drawing. Alternatives in **Menu → Pen**: *Pinch*, *Dwell* (hold still) or *Remote* (hold OK). |
 | Finish a letter or number | **Play/Pause**, or just pause. Numbers wait a little longer so you can write 1 then 5 for 15. |
 | Undo stroke / clear / replay feedback | **Left** / **Down** / **Up** |
 | Choose a mode (Free, Guided, Alphabet, Numbers, Tracing, With a grown-up) and the language | **Right** |

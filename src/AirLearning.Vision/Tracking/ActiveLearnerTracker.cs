@@ -42,6 +42,12 @@ public sealed class ActiveLearnerTracker
     }
 
     public TimeSpan ReassociationWindow { get; }
+    /// <summary>
+    /// When set, a lost learner is followed again as soon as exactly ONE hand is in view and it is the same hand
+    /// (left/right) as the learner's, wherever it is and however long it was gone. With two or more hands in view
+    /// nothing is adopted: a parent selects again. Off by default (strict: only a short, nearby loss re-associates).
+    /// </summary>
+    public bool RelockSoleMatchingHand { get; init; }
     public double ReassociationRadiusScales { get; }
     public double OverlapRadiusScales { get; }
     public LearnerSelectionMode? SelectedBy { get; private set; }
@@ -86,6 +92,9 @@ public sealed class ActiveLearnerTracker
         if (hand.Handedness != Handedness.Unknown) _handedness = hand.Handedness;
     }
 
+    private bool SameHand(HandObservation h) =>
+        h.Handedness == Handedness.Unknown || _handedness == Handedness.Unknown || h.Handedness == _handedness;
+
     public LearnerUpdate Process(HandTrackingResult frame)
     {
         if (_trackId is null) return new LearnerUpdate(Status, null, null);
@@ -101,6 +110,13 @@ public sealed class ActiveLearnerTracker
         }
 
         // The locked id is not visible.
+        if (RelockSoleMatchingHand && frame.Hands.Count == 1 && SameHand(frame.Hands[0]))
+        {
+            _trackId = frame.Hands[0].TrackId;
+            Remember(frame.Hands[0]);
+            Status = LearnerStatus.Locked;
+            return new LearnerUpdate(Status, frame.Hands[0], _trackId);
+        }
         if (Status == LearnerStatus.NeedsSelection) return new LearnerUpdate(Status, null, _trackId);
         if (frame.Timestamp - _lastSeen > ReassociationWindow)
         {

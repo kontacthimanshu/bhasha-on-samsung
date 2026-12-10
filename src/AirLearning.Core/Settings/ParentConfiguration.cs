@@ -4,7 +4,11 @@ using AirLearning.Core.Session;
 
 namespace AirLearning.Core.Settings;
 
-public enum PenMechanism { Pinch, Dwell, Remote }
+/// <summary>
+/// How the learner lifts and lowers the pen. <see cref="FingerFold"/> (default): index finger pointing up writes;
+/// folding it down so the fingertip (red dot) sits inside the palm circle (yellow) lifts the pen.
+/// </summary>
+public enum PenMechanism { Pinch, Dwell, Remote, FingerFold }
 
 public enum PreviewMode { Mirrored, NonMirrored, CanvasOnly, Split }
 
@@ -27,7 +31,10 @@ public sealed record ParentConfiguration
     public int Difficulty { get; init; } = 1;
     public CameraPath CameraPath { get; init; } = CameraPath.Companion;
     public string? CameraId { get; init; }
-    public PenMechanism PenMechanism { get; init; } = PenMechanism.Pinch;
+    public PenMechanism PenMechanism { get; init; } = PenMechanism.FingerFold;
+    /// <summary>Settings saved before FingerFold existed have no such value: their Pinch default is upgraded once on load.</summary>
+    public int PenRevision { get; init; } = CurrentPenRevision;
+    public const int CurrentPenRevision = 1;
     /// <summary>OK must be held at least this long to put the pen down in Remote mode (150–600 ms).</summary>
     public int RemoteHoldMs { get; init; } = 250;
     public int DwellMs { get; init; } = 600;

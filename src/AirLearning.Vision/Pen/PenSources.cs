@@ -119,3 +119,98 @@ public sealed class RemotePenSource : IPenStateSource
 
     public void Reset() { }
 }
+
+/// <summary>
+/// Finger-fold pen ("dot over dot"). The palm is a circle (yellow on screen) around the palm centre; the index
+/// fingertip is the red dot. Index finger pointing up, tip outside the circle: the pen writes. Index finger folded
+/// down, tip inside the circle: the pen is lifted and the hand can move to the next stroke without drawing.
+/// Everything is measured relative to the hand's own size, so the hand may move anywhere on screen and at any
+/// distance from the camera: only folding the finger changes the pen.
+/// </summary>
+public sealed class FingerFoldPenSource : IPenStateSource
+{
+    public const int RingMcp = 13;
+    private static readonly int[] PalmPoints = { HandObservation.Wrist, HandObservation.IndexMcp, HandObservation.MiddleMcp, RingMcp, HandObservation.PinkyMcp };
+
+    private PenState _state = PenState.Up;
+    private int _outsideFrames;
+    private double _extended;
+
+    /// <param name="aspect">Frame width / height. Landmarks are normalized per axis, so x is scaled by this before measuring.</param>
+    /// <param name="palmRadius">Radius of the palm circle in hand-scale units. Tip closer than this: pen lifted.</param>
+    /// <param name="downAbove">Tip farther than this (hand-scale units) for <paramref name="downFrames"/> frames: pen writes.</param>
+    /// <param name="liftRatio">While writing, the pen also lifts as soon as the tip has come this fraction of the way
+    /// in from its extended distance: the fold is caught early, so the fold movement itself leaves almost no ink.</param>
+    public FingerFoldPenSource(double aspect = 16.0 / 9.0, double palmRadius = 0.6, double downAbove = 0.7, int downFrames = 2, double liftRatio = 0.55)
+    {
+        if (downAbove <= palmRadius) throw new ArgumentException("downAbove must exceed palmRadius (hysteresis).");
+        Aspect = aspect > 0 ? aspect : 16.0 / 9.0;
+        PalmRadius = palmRadius;
+        DownAbove = downAbove;
+        DownFrames = Math.Max(1, downFrames);
+        LiftRatio = liftRatio;
+    }
+
+    /// <summary>Maps the parent's gesture sensitivity (0..1, higher = easier pen-down) to thresholds.</summary>
+    public static FingerFoldPenSource FromSensitivity(double sensitivity, double aspect)
+    {
+        var s = Math.Max(0, Math.Min(1, sensitivity));
+        var radius = 0.5 + 0.2 * s;           // a bigger circle is easier to drop the tip into
+        return new FingerFoldPenSource(aspect, radius, radius + 0.1);
+    }
+
+    public double Aspect { get; }
+    public double PalmRadius { get; }
+    public double DownAbove { get; }
+    public int DownFrames { get; }
+    public double LiftRatio { get; }
+    public PenSource Source => PenSource.FingerFold;
+
+    /// <summary>Palm centre: mean of the wrist and the four knuckles (the fingers do not move it).</summary>
+    public static Point2 PalmCenter(HandObservation hand)
+    {
+        double x = 0, y = 0;
+        foreach (var i in PalmPoints) { x += hand.Landmarks[i].X; y += hand.Landmarks[i].Y; }
+        return new Point2(x / PalmPoints.Length, y / PalmPoints.Length);
+    }
+
+    /// <summary>Hand scale (wrist → middle knuckle) in normalized-height units.</summary>
+    public double HandScale(HandObservation hand) => Distance(hand.Landmarks[HandObservation.Wrist].XY, hand.Landmarks[HandObservation.MiddleMcp].XY);
+
+    /// <summary>Fingertip → palm centre in hand-scale units (the quantity the pen decides on).</summary>
+    public double TipToPalm(HandObservation hand)
+    {
+        var scale = HandScale(hand);
+        return scale <= 1e-6 ? double.PositiveInfinity : Distance(hand.IndexFingertip, PalmCenter(hand)) / scale;
+    }
+
+    /// <summary>The palm circle to draw: centre (NormalizedTracking) and radius in normalized-height units.</summary>
+    public (Point2 Center, double RadiusY) PalmCircle(HandObservation hand) => (PalmCenter(hand), PalmRadius * HandScale(hand));
+
+    private double Distance(Point2 a, Point2 b)
+    {
+        var dx = (a.X - b.X) * Aspect;
+        var dy = a.Y - b.Y;
+        return Math.Sqrt(dx * dx + dy * dy);
+    }
+
+    public PenSignal Evaluate(HandObservation? hand, RemoteKeyState keys, TimeSpan now)
+    {
+        if (hand is null) { _outsideFrames = 0; return new PenSignal(PenState.Unknown, Source); }
+        var d = TipToPalm(hand);
+        if (_state == PenState.Down)
+        {
+            if (d < PalmRadius || d < LiftRatio * _extended) { _state = PenState.Up; _outsideFrames = 0; }
+            // Follow the extended distance: up quickly, down slowly, so a real fold is seen against it.
+            else _extended = d > _extended ? d : _extended + 0.05 * (d - _extended);
+        }
+        else if (d > DownAbove)
+        {
+            if (++_outsideFrames >= DownFrames) { _state = PenState.Down; _extended = d; }
+        }
+        else _outsideFrames = 0;
+        return new PenSignal(_state, Source);
+    }
+
+    public void Reset() { _state = PenState.Up; _outsideFrames = 0; _extended = 0; }
+}

@@ -31,7 +31,9 @@ internal sealed class CalibrationScreen : Screen
     private readonly TextLabel _instructions;
     private readonly FocusButton _ok;
     private readonly TextLabel _mirrorHint;
-    private readonly ActiveLearnerTracker _learner = new();
+    // One learner in front of the TV: when the hand comes back after a loss and it is the only hand in view, writing
+    // continues with it. With two or more hands in view a parent still chooses (no hand is ever taken over silently).
+    private readonly ActiveLearnerTracker _learner = new() { RelockSoleMatchingHand = true };
     private readonly WritingRegionCalibrator _calibrator;
     private HandTrackingResult? _lastFrame;
     private int _highlight;

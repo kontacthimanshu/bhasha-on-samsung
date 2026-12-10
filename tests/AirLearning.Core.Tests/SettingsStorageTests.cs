@@ -22,6 +22,15 @@ public class SettingsStorageTests
     }
 
     [Fact]
+    public void OldSettings_WithThePinchDefault_MoveToFingerFold_ButAChoiceMadeLaterIsKept()
+    {
+        Assert.Equal(PenMechanism.FingerFold, SettingsSerializer.FromJson("{\"penMechanism\":\"Pinch\"}").PenMechanism);
+        Assert.Equal(PenMechanism.Dwell, SettingsSerializer.FromJson("{\"penMechanism\":\"Dwell\"}").PenMechanism);
+        var chosen = SettingsSerializer.ToJson(new ParentConfiguration { PenMechanism = PenMechanism.Pinch });
+        Assert.Equal(PenMechanism.Pinch, SettingsSerializer.FromJson(chosen).PenMechanism);
+    }
+
+    [Fact]
     public void SecretLookingKeys_AreRejected()
     {
         Assert.Throws<InvalidOperationException>(() => SettingsSerializer.GuardNoSecrets("{\"pairingSecret\":\"abc\"}"));

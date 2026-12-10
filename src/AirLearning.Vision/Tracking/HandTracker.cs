@@ -40,7 +40,9 @@ public sealed class HandTracker : IHandTracker
     private readonly float[] _lmPresence = new float[1];
     private readonly float[] _lmHandedness = new float[1];
     private readonly float[] _lmWorld = new float[63];
-    private readonly List<(int TrackId, Roi Roi)> _tracks = new();
+    /// <summary>Roi = where to look in the next frame (predicted); Seen = the hand's measured box centre in the last frame,
+    /// or null right after palm detection (no motion known yet).</summary>
+    private readonly List<(int TrackId, Roi Roi, Point2? Seen)> _tracks = new();
     private int _nextTrackId = 1;
     private long _frames;
 
@@ -70,22 +72,53 @@ public sealed class HandTracker : IHandTracker
     public int PalmRuns { get; private set; }
     public int LandmarkRuns { get; private set; }
 
+    // Diagnostics since the last TakeSummary(): no image data, only scores.
+    private int _dPalmRuns, _dPalmHits, _dLmRuns, _dLmDrops, _dLeft, _dRight;
+    private double _dBestPalm, _dPresenceSum, _dMinPresence = 1;
+
+    /// <summary>One line about why hands are (not) found: palm detector scores and landmark presence. Resets the counters.</summary>
+    public string TakeSummary()
+    {
+        var s = $"palm detector ran {_dPalmRuns}x, found a palm {_dPalmHits}x, best palm score {_dBestPalm:0.00} (needs {_options.PalmScoreThreshold:0.00}); " +
+                $"landmarks ran {_dLmRuns}x, hand dropped {_dLmDrops}x (presence avg {(_dLmRuns == 0 ? 0 : _dPresenceSum / _dLmRuns):0.00}, min {_dMinPresence:0.00}, needs {_options.PresenceThreshold:0.00}); " +
+                $"seen as left {_dLeft}x, right {_dRight}x";
+        _dPalmRuns = _dPalmHits = _dLmRuns = _dLmDrops = _dLeft = _dRight = 0;
+        _dBestPalm = _dPresenceSum = 0;
+        _dMinPresence = 1;
+        return s;
+    }
+
     public void Reset() => _tracks.Clear();
 
     public HandTrackingResult Process(CapturedFrame frame)
     {
-        var px = frame.Pixels;
         _frames++;
+        var detected = false;
         if (_tracks.Count < _options.MaxHands && (_tracks.Count == 0 || _frames % _options.RedetectInterval == 0))
+        {
             DetectPalms(frame);
+            detected = true;
+        }
+        var hands = TrackAll(frame);
+        // A fast hand can jump out of last frame's search area: look for it in the whole frame NOW, not a frame later.
+        if (hands.Count == 0 && !detected)
+        {
+            DetectPalms(frame);
+            hands = TrackAll(frame);
+        }
+        return new HandTrackingResult(frame.Sequence, frame.Timestamp, hands);
+    }
 
+    private List<HandObservation> TrackAll(CapturedFrame frame)
+    {
         var hands = new List<HandObservation>(_tracks.Count);
         for (var i = _tracks.Count - 1; i >= 0; i--)
         {
-            var (id, roi) = _tracks[i];
+            var (id, roi, seen) = _tracks[i];
             var obs = RunLandmarks(frame, roi, id);
             if (obs is null) { _tracks.RemoveAt(i); continue; }
-            _tracks[i] = (id, RoiFromLandmarks(obs.Value.FramePoints));
+            var measured = RoiFromLandmarks(obs.Value.FramePoints);
+            _tracks[i] = (id, Predict(measured, seen), measured.Center);
             hands.Add(obs.Value.Observation);
         }
         // Remove duplicate tracks that converged onto the same hand.
@@ -98,7 +131,7 @@ public sealed class HandTracker : IHandTracker
                     hands.RemoveAt(j);
                 }
         hands.Reverse();
-        return new HandTrackingResult(frame.Sequence, frame.Timestamp, hands);
+        return hands;
     }
 
     private void DetectPalms(CapturedFrame frame)
@@ -108,6 +141,8 @@ public sealed class HandTracker : IHandTracker
         FramePreprocessor.WarpToTensor(px, map, _palmInput, PalmDecoder.InputSize);
         _palm.Run(_palmIn, _palmOut);
         PalmRuns++;
+        _dPalmRuns++;
+        for (var i = 0; i < _palmScores.Length; i++) _dBestPalm = Math.Max(_dBestPalm, 1 / (1 + Math.Exp(-Math.Max(-100, Math.Min(100, _palmScores[i])))));
 
         foreach (var d in PalmDecoder.Decode(_palmBoxes, _palmScores, _options.PalmScoreThreshold, maxResults: _options.MaxHands))
         {
@@ -121,8 +156,9 @@ public sealed class HandTracker : IHandTracker
             // MediaPipe palm → hand rect: shift_y = −0.5, scale 2.6, square long side.
             var center = new Point2(c.X + 0.5 * h * Math.Sin(rotation), c.Y - 0.5 * h * Math.Cos(rotation));
             var roi = new Roi(center, Math.Max(w, h) * 2.6, rotation);
+            _dPalmHits++;
             if (_tracks.Any(t => t.Roi.Center.DistanceTo(roi.Center) < 0.5 * Math.Max(t.Roi.Size, roi.Size))) continue;
-            _tracks.Add((_nextTrackId++, roi));
+            _tracks.Add((_nextTrackId++, roi, null));
             if (_tracks.Count >= _options.MaxHands) break;
         }
     }
@@ -136,7 +172,10 @@ public sealed class HandTracker : IHandTracker
         LandmarkRuns++;
 
         var presence = _lmPresence[0];
-        if (presence < _options.PresenceThreshold) return null;
+        _dLmRuns++;
+        _dPresenceSum += presence;
+        _dMinPresence = Math.Min(_dMinPresence, presence);
+        if (presence < _options.PresenceThreshold) { _dLmDrops++; return null; }
 
         var framePts = new Point2[21];
         var lms = new Point3[21];
@@ -149,8 +188,25 @@ public sealed class HandTracker : IHandTracker
         double right = _lmHandedness[0];
         if (_options.FramesAreUnmirrored) right = 1 - right;
         var handed = right >= 0.5 ? Handedness.Right : Handedness.Left;
+        if (handed == Handedness.Right) _dRight++; else _dLeft++;
         var obs = new HandObservation(frame.Sequence, frame.Timestamp, lms, handed, Math.Max(right, 1 - right), presence, trackId);
         return (obs, framePts);
+    }
+
+    /// <summary>
+    /// Where to look next: at a low camera frame rate a moving hand travels a large part of its own size between frames
+    /// and leaves a box centred on its last position. Assume it keeps its speed, and widen the box with that speed.
+    /// </summary>
+    private static Roi Predict(Roi measured, Point2? previous)
+    {
+        if (previous is not { } prev) return measured;
+        var vx = measured.Center.X - prev.X;
+        var vy = measured.Center.Y - prev.Y;
+        var speed = Math.Sqrt(vx * vx + vy * vy);
+        // A jump larger than the box itself is more likely a bad frame than real motion: do not extrapolate it.
+        if (speed > measured.Size) return measured;
+        var grow = 1 + Math.Min(0.5, speed / measured.Size);
+        return measured with { Center = new Point2(measured.Center.X + 0.8 * vx, measured.Center.Y + 0.8 * vy), Size = measured.Size * grow };
     }
 
     private static Roi RoiFromLandmarks(Point2[] pts)

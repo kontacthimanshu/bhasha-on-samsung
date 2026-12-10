@@ -4,6 +4,7 @@ using AirLearning.Capture.Contracts;
 using AirLearning.Core.Diagnostics;
 using AirLearning.Vision.Contracts;
 using AirLearning.Vision.Pipeline;
+using AirLearning.Writing.Rendering;
 
 namespace AirLearning.Tv.Pipeline;
 
@@ -94,9 +95,12 @@ internal sealed class DirectTrackingLoop : IHandFeed
     private readonly Task _loop;
     private readonly IDiagnosticsSink _diag;
 
-    public DirectTrackingLoop(ICameraSession capture, IHandTracker tracker, IDiagnosticsSink diagnostics)
+    private readonly BackgroundInkPicker? _ink;
+
+    public DirectTrackingLoop(ICameraSession capture, IHandTracker tracker, IDiagnosticsSink diagnostics, BackgroundInkPicker? ink = null)
     {
         _capture = capture;
+        _ink = ink;
         _tracker = tracker;
         _diag = diagnostics;
         FrameSize = (capture.NegotiatedMode.Width, capture.NegotiatedMode.Height);
@@ -117,6 +121,7 @@ internal sealed class DirectTrackingLoop : IHandFeed
                 {
                     var t0 = System.Diagnostics.Stopwatch.GetTimestamp();
                     var result = _tracker.Process(frame);
+                    if (_ink is { IsLearning: true }) LearnColours(frame.Pixels);
                     _diag.ObserveLatency("tracking", (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency);
                     _out.Writer.TryWrite(result);
                 }
@@ -125,6 +130,13 @@ internal sealed class DirectTrackingLoop : IHandFeed
         }
         catch (OperationCanceledException) { _out.Writer.TryComplete(); }
         catch (Exception e) { _out.Writer.TryComplete(e); }
+    }
+
+    private void LearnColours(Pxr.Core.PxrMatrix pixels)
+    {
+        if (_ink is not { } ink || pixels.IsDisposed || pixels.BytesPerPixel < 3) return;
+        for (var y = 0; y < pixels.Height; y += ink.SampleStep) ink.ObserveRow(pixels.GetRow(y), pixels.Width, pixels.BytesPerPixel);
+        ink.EndFrame();
     }
 
     public async ValueTask DisposeAsync()

@@ -38,6 +38,11 @@ internal sealed class CameraPreviewView : View
     /// <summary>The sequence number of the preview frame currently on screen.</summary>
     public long DisplayedSeq { get; private set; } = -1;
     public DisplayTransform? Transform => _transform;
+    /// <summary>Called on the decode thread with each decoded RGBA frame (before mirroring) while it is wanted.</summary>
+    public Action<byte[], int, int>? FrameDecoded { get; set; }
+    /// <summary>Called on the UI thread just before a frame is shown: (RGBA in display orientation, width, height,
+    /// video rectangle inside this view). Used to paint the letter into the picture.</summary>
+    public Action<byte[], int, int, RectF>? PaintFrame { get; set; }
     public event EventHandler? TransformChanged;
 
     public bool Mirror
@@ -71,6 +76,7 @@ internal sealed class CameraPreviewView : View
                 // while showing another left the "mirrored" preview unmirrored on the Q60C (2026-12-09).
                 var rgba = f.Buffer;
                 var size = f.Size;
+                FrameDecoded?.Invoke(rgba, size.Width, size.Height); // colours only: mirroring does not change them
                 var mirrored = _mirror;
                 if (mirrored) FlipHorizontally(rgba, size.Width, size.Height); // off the UI thread
                 lock (_gate) _pending = (rgba, size.Width, size.Height, latest.Seq, mirrored);
@@ -90,6 +96,8 @@ internal sealed class CameraPreviewView : View
             if (_transform is null || _transform.FrameWidth != f.W || _transform.FrameHeight != f.H)
                 Apply(new DisplayTransform(f.W, f.H, new RectF(0, 0, SizeWidth, SizeHeight), mirror: _mirror));
             if (f.Mirrored != _mirror) FlipHorizontally(f.Rgba, f.W, f.H); // mirror toggled while this frame was decoding
+            try { PaintFrame?.Invoke(f.Rgba, f.W, f.H, _transform!.VideoRect); }
+            catch (Exception ex) { DevLog.Error("Paint ink into frame", ex); }
             try { _surface.Update(f.Rgba, f.W, f.H); _shown++; }
             catch (Exception ex) { DevLog.Error("Preview upload", ex); }
             DisplayedSeq = f.Seq;

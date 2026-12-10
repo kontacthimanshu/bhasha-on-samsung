@@ -17,8 +17,16 @@ public sealed class CompletionPolicy : ICompletionPolicy
 
     public double MinInkExtent { get; }
 
-    public static WritingTimings TimingsFrom(ParentConfiguration c) =>
-        new(TimeSpan.FromMilliseconds(c.CharacterCompletionMs), TimeSpan.FromMilliseconds(c.NumberCompletionMs), TimeSpan.FromSeconds(1));
+    /// <summary>
+    /// With the finger-fold pen, the pen is lifted on purpose to move to the next stroke, to go back over an earlier line
+    /// (the pillar of B), or simply to think. No pause length tells "between strokes" from "finished", so a letter is
+    /// never finished by a timeout: the learner (or a parent) presses OK or Play/Pause. Other pens keep the parent's waits.
+    /// </summary>
+    public static readonly TimeSpan NoAutoCompletion = TimeSpan.MaxValue;
+
+    public static WritingTimings TimingsFrom(ParentConfiguration c) => c.PenMechanism == PenMechanism.FingerFold
+        ? new(NoAutoCompletion, NoAutoCompletion, TimeSpan.FromSeconds(1))
+        : new(TimeSpan.FromMilliseconds(c.CharacterCompletionMs), TimeSpan.FromMilliseconds(c.NumberCompletionMs), TimeSpan.FromSeconds(1));
 
     public static AirWritingStateMachine CreateMachine(ParentConfiguration c) => new(TimingsFrom(c), new CompletionPolicy());
 

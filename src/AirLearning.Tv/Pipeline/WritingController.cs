@@ -34,12 +34,14 @@ internal sealed class WritingController
     private FingertipFrame? _last;
     private bool _discontinuity;
 
-    public WritingController(ParentConfiguration config, ActiveLearnerTracker learner, WritingCanvasTransform canvas, ITrailSink trail, LatencyTracker latency)
+    /// <param name="frameAspect">Camera frame width / height, so the finger-fold pen measures the hand without stretching.</param>
+    public WritingController(ParentConfiguration config, ActiveLearnerTracker learner, WritingCanvasTransform canvas, ITrailSink trail, LatencyTracker latency,
+        double frameAspect = 16.0 / 9.0)
     {
         _trail = trail;
         _latency = latency;
         Canvas = canvas;
-        Pipeline = new FingertipPipeline(learner, CreatePen(config, canvas));
+        Pipeline = new FingertipPipeline(learner, CreatePen(config, canvas, frameAspect));
         Machine = CompletionPolicy.CreateMachine(config);
         Machine.StrokeStarted += (_, i) => { _displayFilter.Reset(); _trail.BeginStroke(i); };
         Machine.PointAppended += (_, e) => OnPoint(e.Stroke);
@@ -56,8 +58,9 @@ internal sealed class WritingController
     public Func<Point2, Point2> DisplayMapping { get; set; } = p => p;
     public FingertipFrame? Last => _last;
 
-    public static IPenStateSource CreatePen(ParentConfiguration c, WritingCanvasTransform canvas) => c.PenMechanism switch
+    public static IPenStateSource CreatePen(ParentConfiguration c, WritingCanvasTransform canvas, double frameAspect = 16.0 / 9.0) => c.PenMechanism switch
     {
+        PenMechanism.FingerFold => FingerFoldPenSource.FromSensitivity(c.GestureSensitivity, frameAspect),
         PenMechanism.Dwell => new DwellPenSource(canvas.IsInside, TimeSpan.FromMilliseconds(c.DwellMs)),
         PenMechanism.Remote => new RemotePenSource(TimeSpan.FromMilliseconds(c.RemoteHoldMs)),
         _ => PinchPenSource.FromSensitivity(c.GestureSensitivity),

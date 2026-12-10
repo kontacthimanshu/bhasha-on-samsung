@@ -7,6 +7,7 @@ using AirLearning.Tv.Views;
 using AirLearning.Vision.Contracts;
 using AirLearning.Vision.Inference;
 using AirLearning.Vision.Tracking;
+using AirLearning.Writing.Rendering;
 using Tizen.NUI;
 using Tizen.NUI.BaseComponents;
 using Timer = Tizen.NUI.Timer;
@@ -31,11 +32,16 @@ internal sealed class TrackingSurface : View
         _services = services;
         Size = new Size(1920, 1080);
         _mirror = services.Config.PreviewMode != PreviewMode.NonMirrored;
-        Feed = CreateFeed(services, latency, out var error);
+        Feed = CreateFeed(services, latency, Ink, out var error);
         Error = error;
         if (services.ActiveCapture is CompanionCameraSession companion)
         {
             _preview = new CameraPreviewView { Mirror = _mirror };
+            _preview.FrameDecoded = (rgba, w, h) =>
+            {
+                if (!Ink.IsLearning) { _preview!.FrameDecoded = null; return; }
+                Ink.ObserveFrame(rgba, w, h, 4);
+            };
             Add(_preview);
             _preview.Start(companion.Previews);
         }
@@ -44,6 +50,8 @@ internal sealed class TrackingSurface : View
     }
 
     public IHandFeed? Feed { get; }
+    /// <summary>Learns the scene's colours from the first frames and then holds one fixed ink colour for the trail.</summary>
+    public BackgroundInkPicker Ink { get; } = new();
     public string? Error { get; }
     public event Action<HandTrackingResult>? FrameTracked;
     public bool FeedEnded { get; private set; }
@@ -87,7 +95,18 @@ internal sealed class TrackingSurface : View
 
     public Point2 NormalizedToDisplay(Point2 n) => Transform.NormalizedToDisplay(n);
 
-    private static IHandFeed? CreateFeed(AppServices services, LatencyTracker latency, out string? error)
+    /// <summary>True when the video is decoded here (companion path), so the letter can be painted into its pixels.</summary>
+    public bool CanPaintIntoVideo => _preview is not null;
+
+    /// <summary>Sets what paints into each shown frame: (RGBA, width, height, video rectangle on SCREEN).</summary>
+    public void SetFramePainter(Action<byte[], int, int, RectF>? paint)
+    {
+        if (_preview is null) return;
+        _preview.PaintFrame = paint is null ? null : (rgba, w, h, local) =>
+            paint(rgba, w, h, new RectF(local.X + _videoViewport.X, local.Y + _videoViewport.Y, local.Width, local.Height));
+    }
+
+    private static IHandFeed? CreateFeed(AppServices services, LatencyTracker latency, BackgroundInkPicker ink, out string? error)
     {
         error = null;
         switch (services.ActiveCapture)
@@ -101,7 +120,7 @@ internal sealed class TrackingSurface : View
                     var manifest = ModelVerification.LoadManifest(dir, "models.tflite.json");
                     var rt = new AirLearning.Tizen.Inference.TizenSingleShotRuntime();
                     var tracker = new HandTracker(rt.Load(manifest["palm-detection"]), rt.Load(manifest["hand-landmark"]));
-                    return new DirectTrackingLoop(direct, tracker, services.Diagnostics);
+                    return new DirectTrackingLoop(direct, tracker, services.Diagnostics, ink);
                 }
                 catch (Exception e) when (e is IOException or ModelVerificationException or KeyNotFoundException or System.Text.Json.JsonException or NotSupportedException)
                 {

@@ -14,12 +14,32 @@ public class CompletionPolicyTests
     [Fact]
     public void Timings_ComeFromParentConfiguration()
     {
-        var t = CompletionPolicy.TimingsFrom(new ParentConfiguration { CharacterCompletionMs = 900, NumberCompletionMs = 2000 });
+        var t = CompletionPolicy.TimingsFrom(new ParentConfiguration { PenMechanism = PenMechanism.Pinch, CharacterCompletionMs = 900, NumberCompletionMs = 2000 });
         Assert.Equal(TimeSpan.FromMilliseconds(900), t.CharacterCompletion);
         Assert.Equal(TimeSpan.FromMilliseconds(2000), t.NumberCompletion);
-        var d = CompletionPolicy.TimingsFrom(new ParentConfiguration());
+        var d = CompletionPolicy.TimingsFrom(new ParentConfiguration { PenMechanism = PenMechanism.Pinch });
         Assert.Equal(1200, d.CharacterCompletion.TotalMilliseconds);
         Assert.Equal(1500, d.NumberCompletion.TotalMilliseconds);
+    }
+
+    [Fact]
+    public void FingerFold_KeepsAllStrokesWhileThePenIsUp_UntilDone()
+    {
+        var m = CompletionPolicy.CreateMachine(new ParentConfiguration { PenMechanism = PenMechanism.FingerFold });
+        m.Start(authorized: true); m.CameraStarted(); m.LearnerSelected(); m.RegionConfirmed();
+        FingertipInput At(long ms, double x, PenInput pen) =>
+            new(new MonotonicTimestamp(ms * 1000), new Point2(x, 0.5), 0.9, pen, LearnerInput.Locked, ms);
+        // Stroke 1, lift, a long move with the finger folded, stroke 2 over the same place.
+        for (var t = 0; t <= 300; t += 100) m.Observe(At(t, 0.2 + t / 1000.0, PenInput.Down));
+        m.Observe(At(400, 0.5, PenInput.Up));
+        for (var t = 500; t <= 30_000; t += 500) { m.Observe(At(t, 0.3, PenInput.Up)); m.Tick(new MonotonicTimestamp(t * 1000L)); }
+        Assert.Equal(WritingState.WaitingForAdditionalStrokes, m.State);
+        for (var t = 30_100; t <= 30_400; t += 100) m.Observe(At(t, 0.2 + (t - 30_000) / 1000.0, PenInput.Down));
+        Assert.Equal(2, m.Strokes.Count);
+        AttemptSnapshot? asked = null;
+        m.RecognitionRequested += (_, a) => asked = a;
+        m.Done(new MonotonicTimestamp(30_500_000));
+        Assert.Equal(2, asked!.RawStrokes.Count);
     }
 
     [Fact]
