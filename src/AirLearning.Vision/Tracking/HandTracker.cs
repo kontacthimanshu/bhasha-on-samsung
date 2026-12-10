@@ -14,6 +14,13 @@ public sealed record HandTrackerOptions
     public int RedetectInterval { get; init; } = 10;
     /// <summary>True when frames are NOT mirrored: MediaPipe handedness assumes a mirrored (selfie) image.</summary>
     public bool FramesAreUnmirrored { get; init; } = true;
+    /// <summary>
+    /// Also run palm detection on overlapping zoomed tiles of the frame, so hands that are small in the picture (young
+    /// children, people far from the camera) are found. Costs several palm runs per detection; only while hands are missing.
+    /// </summary>
+    public bool TiledPalmDetection { get; init; }
+    /// <summary>At most this many palm detections are checked with the landmark model per search (best score first).</summary>
+    public int MaxCandidates { get; init; } = 6;
 }
 
 /// <summary>
@@ -73,7 +80,7 @@ public sealed class HandTracker : IHandTracker
     public int LandmarkRuns { get; private set; }
 
     // Diagnostics since the last TakeSummary(): no image data, only scores.
-    private int _dPalmRuns, _dPalmHits, _dLmRuns, _dLmDrops, _dLeft, _dRight;
+    private int _dPalmRuns, _dPalmHits, _dLmRuns, _dLmDrops, _dLeft, _dRight, _dRejected;
     private double _dBestPalm, _dPresenceSum, _dMinPresence = 1;
 
     /// <summary>One line about why hands are (not) found: palm detector scores and landmark presence. Resets the counters.</summary>
@@ -81,8 +88,8 @@ public sealed class HandTracker : IHandTracker
     {
         var s = $"palm detector ran {_dPalmRuns}x, found a palm {_dPalmHits}x, best palm score {_dBestPalm:0.00} (needs {_options.PalmScoreThreshold:0.00}); " +
                 $"landmarks ran {_dLmRuns}x, hand dropped {_dLmDrops}x (presence avg {(_dLmRuns == 0 ? 0 : _dPresenceSum / _dLmRuns):0.00}, min {_dMinPresence:0.00}, needs {_options.PresenceThreshold:0.00}); " +
-                $"seen as left {_dLeft}x, right {_dRight}x";
-        _dPalmRuns = _dPalmHits = _dLmRuns = _dLmDrops = _dLeft = _dRight = 0;
+                $"palms rejected as not-a-hand {_dRejected}x; seen as left {_dLeft}x, right {_dRight}x";
+        _dPalmRuns = _dPalmHits = _dLmRuns = _dLmDrops = _dLeft = _dRight = _dRejected = 0;
         _dBestPalm = _dPresenceSum = 0;
         _dMinPresence = 1;
         return s;
@@ -93,19 +100,13 @@ public sealed class HandTracker : IHandTracker
     public HandTrackingResult Process(CapturedFrame frame)
     {
         _frames++;
-        var detected = false;
-        if (_tracks.Count < _options.MaxHands && (_tracks.Count == 0 || _frames % _options.RedetectInterval == 0))
-        {
-            DetectPalms(frame);
-            detected = true;
-        }
         var hands = TrackAll(frame);
-        // A fast hand can jump out of last frame's search area: look for it in the whole frame NOW, not a frame later.
-        if (hands.Count == 0 && !detected)
-        {
-            DetectPalms(frame);
-            hands = TrackAll(frame);
-        }
+        // Look for (more) hands when one is missing: at once when nothing is tracked (a fast hand can leave last frame's
+        // search area, so it is searched for in this same frame), otherwise every RedetectInterval frames.
+        if (_tracks.Count < _options.MaxHands && (hands.Count == 0 || _frames % _options.RedetectInterval == 0))
+            hands.AddRange(DetectPalms(frame));
+        RemoveDuplicates(hands);
+        hands.Sort((a, b) => a.TrackId.CompareTo(b.TrackId));
         return new HandTrackingResult(frame.Sequence, frame.Timestamp, hands);
     }
 
@@ -121,7 +122,12 @@ public sealed class HandTracker : IHandTracker
             _tracks[i] = (id, Predict(measured, seen), measured.Center);
             hands.Add(obs.Value.Observation);
         }
-        // Remove duplicate tracks that converged onto the same hand.
+        return hands;
+    }
+
+    /// <summary>Removes duplicate tracks that converged onto the same hand.</summary>
+    private void RemoveDuplicates(List<HandObservation> hands)
+    {
         for (var i = 0; i < hands.Count; i++)
             for (var j = hands.Count - 1; j > i; j--)
                 if (hands[i].Center.DistanceTo(hands[j].Center) < 0.5 * Math.Max(hands[i].Scale, hands[j].Scale))
@@ -130,21 +136,70 @@ public sealed class HandTracker : IHandTracker
                     _tracks.RemoveAll(t => t.TrackId == drop.TrackId);
                     hands.RemoveAt(j);
                 }
-        hands.Reverse();
-        return hands;
     }
 
-    private void DetectPalms(CapturedFrame frame)
+    /// <summary>
+    /// Finds palms (whole frame, then zoomed tiles) and CONFIRMS each with the landmark model before tracking it, best
+    /// score first. Things that look like a palm to the detector (a face, a pattern in the room) are rejected by the
+    /// landmark model's presence check and can no longer take the places of real hands. Returns the confirmed hands.
+    /// </summary>
+    private List<HandObservation> DetectPalms(CapturedFrame frame)
     {
         var px = frame.Pixels;
-        var map = Affine2D.LetterboxToFrame(px.Width, px.Height, PalmDecoder.InputSize);
+        var found = new List<(double Score, Roi Roi)>();
+        // The whole frame, shrunk to the detector's 192 px: finds adult and older children's hands.
+        DetectIn(px, Affine2D.LetterboxToFrame(px.Width, px.Height, PalmDecoder.InputSize), found);
+        // Overlapping zoomed tiles: the same detector at about 2.7x magnification, for hands that are small in the picture
+        // (a young child's hand, or anyone standing far back). Same model, same score threshold.
+        if (_options.TiledPalmDetection)
+            foreach (var tile in Tiles(px.Width, px.Height))
+                DetectIn(px, tile, found);
+
+        var confirmed = new List<HandObservation>();
+        var tried = new List<Roi>();
+        foreach (var (_, roi) in found.OrderByDescending(f => f.Score))
+        {
+            if (_tracks.Count >= _options.MaxHands || tried.Count >= _options.MaxCandidates) break;
+            // One try per place: a hand seen in several windows, or a hand already tracked, is not tried again.
+            if (_tracks.Any(t => t.Roi.Center.DistanceTo(roi.Center) < 0.5 * Math.Max(t.Roi.Size, roi.Size))) continue;
+            if (tried.Any(r => r.Center.DistanceTo(roi.Center) < 0.5 * Math.Max(r.Size, roi.Size))) continue;
+            tried.Add(roi);
+            var obs = RunLandmarks(frame, roi, _nextTrackId);
+            if (obs is null) { _dRejected++; continue; }
+            var measured = RoiFromLandmarks(obs.Value.FramePoints);
+            _tracks.Add((_nextTrackId++, measured, measured.Center));
+            confirmed.Add(obs.Value.Observation);
+        }
+        return confirmed;
+    }
+
+    /// <summary>Square tiles of 2/3 of the frame's short side, overlapping by at least 15 %, covering the whole frame.
+    /// Each maps tensor px → frame px.</summary>
+    public static IEnumerable<Affine2D> Tiles(int width, int height)
+    {
+        var side = Math.Max(1, (int)Math.Round(Math.Min(width, height) * 2.0 / 3.0));
+        var step = side * 0.85;
+        int cols = width <= side ? 1 : (int)Math.Ceiling((width - side) / step) + 1;
+        int rows = height <= side ? 1 : (int)Math.Ceiling((height - side) / step) + 1;
+        var scale = side / (double)PalmDecoder.InputSize;
+        for (var r = 0; r < rows; r++)
+            for (var c = 0; c < cols; c++)
+            {
+                var x0 = cols == 1 ? (width - side) / 2.0 : c * (width - side) / (double)(cols - 1);
+                var y0 = rows == 1 ? (height - side) / 2.0 : r * (height - side) / (double)(rows - 1);
+                yield return new Affine2D(scale, 0, x0, 0, scale, y0);
+            }
+    }
+
+    private void DetectIn(Pxr.Core.PxrMatrix px, Affine2D map, List<(double Score, Roi Roi)> found)
+    {
         FramePreprocessor.WarpToTensor(px, map, _palmInput, PalmDecoder.InputSize);
         _palm.Run(_palmIn, _palmOut);
         PalmRuns++;
         _dPalmRuns++;
         for (var i = 0; i < _palmScores.Length; i++) _dBestPalm = Math.Max(_dBestPalm, 1 / (1 + Math.Exp(-Math.Max(-100, Math.Min(100, _palmScores[i])))));
 
-        foreach (var d in PalmDecoder.Decode(_palmBoxes, _palmScores, _options.PalmScoreThreshold, maxResults: _options.MaxHands))
+        foreach (var d in PalmDecoder.Decode(_palmBoxes, _palmScores, _options.PalmScoreThreshold, maxResults: _options.MaxCandidates))
         {
             Point2 ToFrame(Point2 n) => map.Apply(new Point2(n.X * PalmDecoder.InputSize, n.Y * PalmDecoder.InputSize));
             var c = ToFrame(new Point2(d.Box.X + d.Box.Width / 2, d.Box.Y + d.Box.Height / 2));
@@ -155,11 +210,8 @@ public sealed class HandTracker : IHandTracker
             var rotation = NormalizeAngle(Math.PI / 2 - Math.Atan2(-(k2.Y - k0.Y), k2.X - k0.X));
             // MediaPipe palm → hand rect: shift_y = −0.5, scale 2.6, square long side.
             var center = new Point2(c.X + 0.5 * h * Math.Sin(rotation), c.Y - 0.5 * h * Math.Cos(rotation));
-            var roi = new Roi(center, Math.Max(w, h) * 2.6, rotation);
             _dPalmHits++;
-            if (_tracks.Any(t => t.Roi.Center.DistanceTo(roi.Center) < 0.5 * Math.Max(t.Roi.Size, roi.Size))) continue;
-            _tracks.Add((_nextTrackId++, roi, null));
-            if (_tracks.Count >= _options.MaxHands) break;
+            found.Add((d.Score, new Roi(center, Math.Max(w, h) * 2.6, rotation)));
         }
     }
 

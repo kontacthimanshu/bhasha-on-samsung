@@ -20,7 +20,9 @@ internal static class CompanionTracking
             runtime.Load(manifest["palm-detection"]).Dispose();
             runtime.Load(manifest["hand-landmark"]).Dispose();
             console.Info($"Hand tracking: ready ({runtime.RuntimeId}, models verified).");
-            return () => new HandTracker(runtime.Load(manifest["palm-detection"]), runtime.Load(manifest["hand-landmark"]));
+            // Tiled palm detection: small hands (a 3-year-old's) are too small for the detector in the whole-frame view.
+            return () => new HandTracker(runtime.Load(manifest["palm-detection"]), runtime.Load(manifest["hand-landmark"]),
+                new HandTrackerOptions { TiledPalmDetection = true });
         }
         catch (Exception e) when (e is IOException or ModelVerificationException or KeyNotFoundException or System.Text.Json.JsonException
                                     or UnauthorizedAccessException or Microsoft.ML.OnnxRuntime.OnnxRuntimeException)

@@ -36,7 +36,20 @@ internal sealed class CalibrationScreen : Screen
     private readonly ActiveLearnerTracker _learner = new() { RelockSoleMatchingHand = true };
     private readonly WritingRegionCalibrator _calibrator;
     private HandTrackingResult? _lastFrame;
-    private int _highlight;
+    /// <summary>The highlighted hand, by track id: it stays on the same hand as hands move or the tracker's list changes.</summary>
+    private int? _highlightId;
+
+    /// <summary>Visible hands from left to right AS SEEN ON SCREEN (mirror view included), so Left/Right move the
+    /// highlight in the direction the user presses.</summary>
+    private List<HandObservation> ScreenOrder() =>
+        _lastFrame is null ? new List<HandObservation>() : _lastFrame.Hands.OrderBy(h => _surface.NormalizedToDisplay(h.Center).X).ToList();
+
+    private int HighlightIndex(List<HandObservation> ordered)
+    {
+        var i = ordered.FindIndex(h => h.TrackId == _highlightId);
+        if (i < 0 && ordered.Count > 0) { i = 0; _highlightId = ordered[0].TrackId; }
+        return i;
+    }
     private Step _step = Step.SelectLearner;
     /// <summary>Saved areas shorter than this (fraction of the camera height) are replaced by the large centred one.</summary>
     private const double MinComfortableHeight = 0.6;
@@ -139,7 +152,7 @@ internal sealed class CalibrationScreen : Screen
         _learner.Release();
         _waitingForHand = false;
         _step = Step.SelectLearner;
-        _highlight = 0;
+        _highlightId = null;
         _regionBox.Hide();
         UpdateInstructions();
         _instructions.Text = "The learner's hand was lost. " + _instructions.Text;
@@ -150,13 +163,13 @@ internal sealed class CalibrationScreen : Screen
     {
         while (_markers.ChildCount > 0) _markers.Remove(_markers.GetChildAt(0));
         if (_lastFrame is null) return;
-        var hands = _lastFrame.Hands;
-        if (_highlight >= hands.Count) _highlight = Math.Max(0, hands.Count - 1);
+        var hands = ScreenOrder();
+        var highlight = HighlightIndex(hands);
         for (var i = 0; i < hands.Count; i++)
         {
             var h = hands[i];
             var c = _surface.NormalizedToDisplay(h.Center);
-            var selected = _step == Step.SelectLearner ? i == _highlight : h.TrackId == _learner.LockedTrackId;
+            var selected = _step == Step.SelectLearner ? i == highlight : h.TrackId == _learner.LockedTrackId;
             var size = selected ? 90f : 60f;
             _markers.Add(new View
             {
@@ -173,7 +186,7 @@ internal sealed class CalibrationScreen : Screen
             }.Rounded(12));
         }
         if (_step == Step.SelectLearner)
-            _ok.Text = hands.Count == 0 ? "Waiting for a hand…" : $"OK: Select hand {_highlight + 1} of {hands.Count}";
+            _ok.Text = hands.Count == 0 ? "Waiting for a hand…" : $"OK: Select hand {highlight + 1} of {hands.Count}";
     }
 
     private void UpdateInstructions()
@@ -198,9 +211,9 @@ internal sealed class CalibrationScreen : Screen
     {
         if (_step == Step.SelectLearner)
         {
-            var hands = _lastFrame?.Hands;
-            if (hands is null || hands.Count == 0) return;
-            var hand = hands[Math.Min(_highlight, hands.Count - 1)];
+            var hands = ScreenOrder();
+            if (hands.Count == 0) return;
+            var hand = hands[HighlightIndex(hands)];
             _learner.SelectByParent(hand);
             _step = Step.AdjustRegion;
             _ok.Text = "OK: Start writing";
@@ -234,10 +247,12 @@ internal sealed class CalibrationScreen : Screen
         if (keyName == RemoteKeys.Green) { ToggleMirror(); return true; }
         if (_step == Step.SelectLearner)
         {
-            var n = _lastFrame?.Hands.Count ?? 0;
+            var ordered = ScreenOrder();
+            var n = ordered.Count;
             if (n == 0) return false;
-            if (keyName == RemoteKeys.Left) { _highlight = (_highlight + n - 1) % n; RedrawMarkers(); return true; }
-            if (keyName == RemoteKeys.Right) { _highlight = (_highlight + 1) % n; RedrawMarkers(); return true; }
+            var at = HighlightIndex(ordered);
+            if (keyName == RemoteKeys.Left) { _highlightId = ordered[Math.Max(0, at - 1)].TrackId; RedrawMarkers(); return true; }
+            if (keyName == RemoteKeys.Right) { _highlightId = ordered[Math.Min(n - 1, at + 1)].TrackId; RedrawMarkers(); return true; }
             return false;
         }
         const double step = 0.03;
